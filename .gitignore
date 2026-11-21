@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files and local test artifacts
+.tmp/
+*.tmp
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and SQLite files
+*.db
+*-journal
+*-wal
+*-shm
+*.sqlite
+*.sqlite3
+
+# Frontend dependencies and generated output
+node_modules/
+dist/
+build/
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo

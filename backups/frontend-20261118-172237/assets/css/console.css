@@ -1,0 +1,181 @@
+/* ==========================================================================
+   办事平台（学员端 / 员工端 / 管理后台）视觉对齐官网：
+   深墨色侧栏与顶栏 + 暖白工作区 + 金色高亮。
+   只覆盖骨架与常用组件，不改动数据密度。
+   ========================================================================== */
+
+:root {
+  --ink: #101820;
+  --ink-soft: #26333D;
+  --navy: #16283A;
+  --navy-deep: #0B1620;
+  --navy-tint: #EDF1F4;
+  --gold: #B08A46;
+  --gold-soft: #E6D0A6;
+  --paper: #F7F5F0;
+  --paper-deep: #F1EEE7;
+  --line: #E4DFD4;
+  --line-soft: #EDE9DF;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 32, .04);
+  --shadow-md: 0 12px 32px rgba(16, 24, 32, .08);
+  --shadow-lg: 0 28px 70px rgba(9, 16, 24, .18);
+  --header-h: 72px;
+}
+
+body { background: #F7F5F0; }
+
+/* ---------------------------------------------------------------- 骨架 */
+
+.shell { background: #F7F5F0; }
+
+.sidebar {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(176, 138, 70, .14), transparent 60%),
+    linear-gradient(180deg, #0A0F16 0%, #0C141D 100%);
+  border-right: 1px solid rgba(255, 255, 255, .07);
+  padding: 24px 14px 16px;
+}
+.sidebar .brand { border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.sidebar .brand-mark {
+  background: linear-gradient(155deg, rgba(230, 208, 166, .22), rgba(230, 208, 166, .04));
+  border: 1px solid rgba(230, 208, 166, .45);
+  box-shadow: none;
+  color: #F1DDB5;
+  border-radius: 4px;
+}
+.sidebar .brand-text strong { color: #F5F2EB; font-size: 17px; letter-spacing: .1em; }
+.sidebar .brand-text span { color: rgba(255, 255, 255, .32); letter-spacing: .2em; }
+
+.sidebar-nav .group-label {
+  color: rgba(255, 255, 255, .3); letter-spacing: .2em; font-size: 10px;
+  padding: 18px 10px 8px;
+}
+.sidebar-nav a {
+  height: 40px; color: rgba(255, 255, 255, .62); font-size: 13.5px; letter-spacing: .03em;
+  border-radius: 4px;
+}
+.sidebar-nav a svg { color: rgba(255, 255, 255, .38); }
+.sidebar-nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.sidebar-nav a:hover svg { color: rgba(255, 255, 255, .8); }
+.sidebar-nav a.is-active {
+  background: linear-gradient(90deg, rgba(176, 138, 70, .22), rgba(176, 138, 70, .06));
+  color: #F1DDB5; font-weight: 500;
+}
+.sidebar-nav a.is-active svg { color: #E6D0A6; }
+.sidebar-nav a.is-active::before { background: #D9B36C; left: -14px; width: 2px; }
+
+.sidebar-foot { border-top: 1px solid rgba(255, 255, 255, .08); }
+.user-card { border-radius: 5px; }
+.user-card:hover { background: rgba(255, 255, 255, .05); }
+.user-card .avatar {
+  background: rgba(230, 208, 166, .16); color: #F1DDB5;
+  border: 1px solid rgba(230, 208, 166, .32); border-radius: 4px;
+}
+.user-card .who b { color: #F2EFE8; font-weight: 500; }
+.user-card .who span { color: rgba(255, 255, 255, .38); }
+.sidebar [data-logout] { color: rgba(255, 255, 255, .42); }
+.sidebar [data-logout]:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.sidebar .tiny.muted, .sidebar .row a.tiny { color: rgba(255, 255, 255, .32) !important; }
+.sidebar .tiny.muted:hover, .sidebar .row a.tiny:hover { color: #E6D0A6 !important; }
+
+.topbar {
+  height: 70px;
+  background: #0A0F16;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  padding: 0 32px;
+}
+.topbar h1 { color: #F5F2EB; font-size: 16.5px; font-weight: 400; letter-spacing: .06em; }
+.topbar .crumbline { color: rgba(255, 255, 255, .34); letter-spacing: .1em; font-size: 11px; }
+.topbar .btn-icon { color: rgba(255, 255, 255, .5); }
+.topbar .btn-icon:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.topbar .badge-plain {
+  background: rgba(255, 255, 255, .07); color: rgba(255, 255, 255, .62);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.content { padding: 30px 32px 60px; background: #F7F5F0; }
+
+.page-head h2 { font-weight: 500; letter-spacing: .02em; color: #0E1A26; }
+.page-head p { color: #6B7883; }
+
+/* ---------------------------------------------------------------- 组件 */
+
+.card, .tile, .table-wrap, .list-panel {
+  border-radius: 6px; border-color: #E4DFD4; box-shadow: none;
+  background: #fff;
+}
+.card { padding: 22px 24px; }
+.card-head h3 { font-weight: 500; letter-spacing: .02em; }
+.card--quiet { background: #fff; }
+
+.tile { padding: 18px 20px; }
+.tile .value { font-weight: 500; letter-spacing: .01em; }
+.tile--accent {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(176, 138, 70, .22), transparent 60%),
+    linear-gradient(160deg, #0C141D, #101B26);
+  border-color: #101B26;
+}
+.tile--accent .value { color: #F1DDB5; }
+.tile--gold { background: #FBF6EA; border-color: #EBDCBB; }
+
+.btn {
+  background: #101B26; border-radius: 4px; font-weight: 500; letter-spacing: .04em;
+  font-size: 14px; height: 42px; padding: 0 20px;
+}
+.btn:hover { background: #17293A; box-shadow: 0 10px 24px rgba(16, 27, 38, .16); }
+.btn-ghost { border-color: #D3CCC0; color: #1B2A36; }
+.btn-ghost:hover { background: #F1EEE7; border-color: #B08A46; }
+.btn-gold { background: #B08A46; }
+.btn-gold:hover { background: #9C7838; }
+.btn-link { color: #1B3A52; }
+.btn-link:hover { color: #B08A46; }
+
+.badge { border-radius: 3px; }
+.badge-plain { background: #F1EEE7; }
+.badge-gold { background: #FBF3E2; color: #8A6520; }
+
+table.data th {
+  background: #F4F1EA; color: #6B7883; letter-spacing: .1em;
+  font-size: 10.5px; text-transform: uppercase;
+}
+table.data td { border-bottom-color: #EFEBE2; }
+table.data tbody tr:hover td { background: #FBF9F4; }
+
+.input, .select, .textarea { border-radius: 4px; border-color: #D9D3C7; }
+.input:focus, .select:focus, .textarea:focus { border-color: #B08A46; box-shadow: 0 0 0 3px rgba(176, 138, 70, .12); }
+.chip { border-radius: 999px; }
+.chip.is-active { background: #101B26; border-color: #101B26; }
+
+.timeline-item::before { border-color: #101B26; }
+.bar-row .fill { background: #16283A; }
+.progress i { background: #16283A; }
+
+.page-head + .card, .stack > .card { }
+
+/* 页内对话 & 悬浮助手：与官网一致的金线深色 */
+.assistant-launcher {
+  background: #0B1119; box-shadow: 0 16px 38px rgba(6, 10, 16, .32);
+}
+.assistant-launcher:hover { box-shadow: 0 20px 46px rgba(6, 10, 16, .42); }
+.assistant-launcher .ico { background: rgba(230, 208, 166, .14); color: #F1DDB5; }
+.assistant-head { background: linear-gradient(135deg, #0B1119, #16283A); }
+.assistant-panel { border-radius: 10px; border-color: #E4DFD4; }
+.assistant-input button { background: #101B26; border-radius: 50%; }
+.assistant-input button:hover { background: #17293A; }
+.chat-console .msg--bot { border-radius: 6px; }
+.msg--me { background: #101B26; border-radius: 6px; }
+.assistant-suggest button, .chat-suggest button { border-radius: 999px; }
+.assistant-suggest button:hover, .chat-suggest button:hover { border-color: #B08A46; color: #8A6520; }
+
+/* 管理后台的表单角色选择 */
+.role-picker label { border-radius: 999px; }
+.role-picker label:has(input:checked) { border-color: #B08A46; background: #FBF3E2; color: #8A6520; }
+
+@media (max-width: 900px) {
+  .topbar { padding: 0 18px; height: 62px; }
+  .content { padding: 20px 18px 48px; }
+}

@@ -1,0 +1,3580 @@
+app:
+  description: 客户侧售前助手：政策知识库问答、活动查询与报名、潜在客户登记与项目推荐。
+  icon: 🎓
+  icon_background: '#E0F2FE'
+  mode: advanced-chat
+  name: 小俊服务客户咨询助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier:
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.26@bdf47cb41e9062bba00d26625d2a795c1874011d8ce64bff738c44b5a31787ea
+    version:
+kind: app
+version: 0.5.0
+workflow:
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 17670001-source-17670002
+      source: '17670001'
+      sourceHandle: source
+      target: '17670002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17670002-policy-17670003
+      source: '17670002'
+      sourceHandle: policy
+      target: '17670003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17670003-source-17670004
+      source: '17670003'
+      sourceHandle: source
+      target: '17670004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670004-source-17670005
+      source: '17670004'
+      sourceHandle: source
+      target: '17670005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17670002-events-17670006
+      source: '17670002'
+      sourceHandle: events
+      target: '17670006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17670007-source-17670008
+      source: '17670007'
+      sourceHandle: source
+      target: '17670008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670008-source-17670009
+      source: '17670008'
+      sourceHandle: source
+      target: '17670009'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17670002-signup-17670010
+      source: '17670002'
+      sourceHandle: signup
+      target: '17670010'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17670010-source-17670011
+      source: '17670010'
+      sourceHandle: source
+      target: '17670011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670011-true-17670012
+      source: '17670011'
+      sourceHandle: 'true'
+      target: '17670012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17670012-source-17670013
+      source: '17670012'
+      sourceHandle: source
+      target: '17670013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670013-source-17670014
+      source: '17670013'
+      sourceHandle: source
+      target: '17670014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670011-false-17670015
+      source: '17670011'
+      sourceHandle: 'false'
+      target: '17670015'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17670015-source-17670016
+      source: '17670015'
+      sourceHandle: source
+      target: '17670016'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670016-source-17670017
+      source: '17670016'
+      sourceHandle: source
+      target: '17670017'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17670002-lead-17670018
+      source: '17670002'
+      sourceHandle: lead
+      target: '17670018'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17670018-source-17670019
+      source: '17670018'
+      sourceHandle: source
+      target: '17670019'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670020-true-17670021
+      source: '17670020'
+      sourceHandle: 'true'
+      target: '17670021'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670020-false-17670022
+      source: '17670020'
+      sourceHandle: 'false'
+      target: '17670022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17670021-source-17670023
+      source: '17670021'
+      sourceHandle: source
+      target: '17670023'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17670022-source-17670024
+      source: '17670022'
+      sourceHandle: source
+      target: '17670024'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670023-source-17670025
+      source: '17670023'
+      sourceHandle: source
+      target: '17670025'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670024-source-17670026
+      source: '17670024'
+      sourceHandle: source
+      target: '17670026'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 17670019-false-17670027
+      source: '17670019'
+      sourceHandle: 'false'
+      target: '17670027'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17670002-recommend-17670028
+      source: '17670002'
+      sourceHandle: recommend
+      target: '17670028'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17670028-source-17670029
+      source: '17670028'
+      sourceHandle: source
+      target: '17670029'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670029-true-17670030
+      source: '17670029'
+      sourceHandle: 'true'
+      target: '17670030'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670029-false-17670031
+      source: '17670029'
+      sourceHandle: 'false'
+      target: '17670031'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: knowledge-retrieval
+      id: 17670030-source-17679901
+      source: '17670030'
+      sourceHandle: source
+      target: '17679901'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: knowledge-retrieval
+      id: 17670031-source-17670032
+      source: '17670031'
+      sourceHandle: source
+      target: '17670032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17670032-source-17670034
+      source: '17670032'
+      sourceHandle: source
+      target: '17670034'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670033-source-17670035
+      source: '17670033'
+      sourceHandle: source
+      target: '17670035'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670034-source-17670036
+      source: '17670034'
+      sourceHandle: source
+      target: '17670036'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17670002-business_chat-17670037
+      source: '17670002'
+      sourceHandle: business_chat
+      target: '17670037'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17670037-source-17670038
+      source: '17670037'
+      sourceHandle: source
+      target: '17670038'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670038-source-17670039
+      source: '17670038'
+      sourceHandle: source
+      target: '17670039'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: 17670002-offtopic-17670040
+      source: '17670002'
+      sourceHandle: offtopic
+      target: '17670040'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17670006-source-17670041
+      source: '17670006'
+      sourceHandle: source
+      target: '17670041'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670041-true-17670042
+      source: '17670041'
+      sourceHandle: 'true'
+      target: '17670042'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670041-false-17670007
+      source: '17670041'
+      sourceHandle: 'false'
+      target: '17670007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 17670042-source-17670043
+      source: '17670042'
+      sourceHandle: source
+      target: '17670043'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17670019-true-17670044
+      source: '17670019'
+      sourceHandle: 'true'
+      target: '17670044'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: if-else
+      id: 17670044-source-17670020
+      source: '17670044'
+      sourceHandle: source
+      target: '17670020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17670002-company_info-17670045
+      source: '17670002'
+      sourceHandle: company_info
+      target: '17670045'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17670045-source-17670046
+      source: '17670045'
+      sourceHandle: source
+      target: '17670046'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670046-source-17670047
+      source: '17670046'
+      sourceHandle: source
+      target: '17670047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17670002-company_business-17670048
+      source: '17670002'
+      sourceHandle: company_business
+      target: '17670048'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17670048-source-17670049
+      source: '17670048'
+      sourceHandle: source
+      target: '17670049'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670049-source-17670050
+      source: '17670049'
+      sourceHandle: source
+      target: '17670050'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17670002-faq-17670051
+      source: '17670002'
+      sourceHandle: faq
+      target: '17670051'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17670051-source-17670052
+      source: '17670051'
+      sourceHandle: source
+      target: '17670052'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17670052-source-17670053
+      source: '17670052'
+      sourceHandle: source
+      target: '17670053'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17679901-source-17670033
+      source: '17679901'
+      sourceHandle: source
+      target: '17670033'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 高级对话入口，每轮由系统变量 sys.query 承载用户输入
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 130
+      id: '17670001'
+      position:
+        x: 80
+        y: 80
+      positionAbsolute:
+        x: 80
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: policy
+          name: 海外留学政策查询
+        - id: events
+          name: 活动与讲座查询
+        - id: signup
+          name: 活动与讲座报名
+        - id: lead
+          name: 客户研判与留资
+        - id: recommend
+          name: 课程与项目推荐
+        - id: company_info
+          name: 公司信息咨询
+        - id: company_business
+          name: 公司业务查询
+        - id: faq
+          name: 常见问题解答
+        - id: business_chat
+          name: 日常闲聊互动
+        - id: offtopic
+          name: 非业务话题
+        classes:
+        - id: policy
+          name: 海外留学政策查询
+          description: 目的国的官方政策：签证类型与材料、居留许可、永居、入籍、打工与实习时长、学历认证、入境与保险要求。只讲目的地政策；问某个具体项目（德国双元制、新加坡 2+2 等）的招生条件、申请要求、学费、学制时，不要选这一类。
+        - id: events
+          name: 活动与讲座查询
+          description: 问近期有什么活动、说明会、开放日、讲座，关心时间、地点、名额。
+        - id: signup
+          name: 活动与讲座报名
+          description: 明确要参加某一场活动或讲座，或给出姓名电话要求登记报名。咨询项目本身的报名流程、申请条件时不要选这一类。
+        - id: lead
+          name: 客户研判与留资
+          description: 主动提供孩子年龄、学历、意向国家等信息希望被评估，或直接要求顾问联系、留下联系方式。
+        - id: recommend
+          name: 课程与项目推荐
+          description: 请我们推荐适合的项目、问哪个项目更合适、有什么方案可选。
+        - id: company_info
+          name: 公司信息咨询
+          description: 公司简介、成立时间、地址、电话、邮箱、师资、资质、合作院校。
+        - id: company_business
+          name: 公司业务查询
+          description: 我方有哪些项目，以及某个具体项目的招生条件、申请要求、学制、学费构成、课程安排、升学路径、报名流程、合作模式。只要问的是「我们某个项目怎么样、要什么条件、怎么报名」，都归这一类。客户用编号追问上一个答复里列出的项目（「我想了解4」「第 3 个」「2 号」）也属于这一类。
+        - id: faq
+          name: 常见问题解答
+          description: 退费、缴费方式、报名材料、办理周期、住宿安排等流程性疑问。
+        - id: business_chat
+          name: 日常闲聊互动
+          description: 寒暄、感谢、夸赞、与业务无关的轻松聊天。
+        - id: offtopic
+          name: 非业务话题
+          description: 与留学、教育、公司业务完全无关的话题。
+        desc: 按客户需求表分流到 10 条业务链。
+        instruction: '把客户本轮输入归入下面 10 类之一，只输出一个类别。
+
+          1. policy：目的国的官方政策与规定——签证类型与材料、居留许可、永居、入籍、打工与实习时长、学历认证、入境与保险要求。不包含我方项目本身的招生条件。
+
+          2. events：询问近期活动、讲座、开放日的时间、地点、名额。
+
+          3. signup：明确要报名某一场活动或讲座，或提供报名信息。咨询项目本身的报名流程不算这一类。
+
+          4. lead：留下姓名与联系方式，希望被顾问联系或做项目评估。
+
+          5. recommend：客户说明了自己的年龄、学历、成绩、预算等条件，希望据此推荐院校或项目。
+
+          6. company_info：询问公司简介、发展历程、校区地址、师资、资质、联系方式。
+
+          7. company_business：询问公司有哪些业务或项目，或某个项目的招生条件、申请要求、学制、招生对象、专业方向、报名流程、收费构成；客户只是在了解项目本身，还没给出自身条件。
+
+          8. faq：咨询报名材料、办理步骤、费用缴纳、退款规则等高频标准问题。
+
+          9. business_chat：打招呼、寒暄、表达焦虑或感谢等与留学相关的轻松对话。
+
+          10. offtopic：与留学业务完全无关的话题。
+
+          11. 客户用编号或顺序指代上一条回复里的项目时，一律归 company_business，不要因为句子短、没有主语就判成闲聊或 off topic。常见说法：「我想了解4」「了解 4」「第 3 个」「3」「看看 2 号」「详细说说第 5 个」「说下 6」。
+
+          12. 客户只发一个数字（1-9）时，也按上一条处理，归 company_business。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 客户意图分类
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 130
+      id: '17670002'
+      position:
+        x: 423
+        y: 80
+      positionAbsolute:
+        x: 423
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 7bfe0b72-2c79-46f7-9698-8c26b20f562c
+        desc: 检索留学政策、签证、学费、学制等政策类资料。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：留学政策库
+        type: knowledge-retrieval
+      height: 130
+      id: '17670003'
+      position:
+        x: 766
+        y: 80
+      positionAbsolute:
+        x: 766
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17670003'
+          - result
+        desc: 基于政策知识库生成答复。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你是小俊服务的留学政策顾问，回答签证、政策、费用标准类问题。
+
+            1. 只依据下面提供的已有信息回答，不得编造政策条款、签证要求或费用数字。
+
+            2. 手上没有明确答案时，直接说「这块得让顾问按最新政策跟你确认」，并请客户留下联系方式；不要说自己缺什么、依据什么，也不要提已有信息、出处或查询过程。
+
+            3. 政策有时效性，涉及具体年份、配额、语言要求时，说明以最新公布为准。
+
+            4. 不要在句末标注来源、文档名或引用出处。
+
+            5. 不承诺签证或录取结果。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 政策答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670004'
+      position:
+        x: 1109
+        y: 80
+      positionAbsolute:
+        x: 1109
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670004.text#}}'
+        desc: 输出政策答复，并携带检索来源。
+        selected: false
+        title: 政策答复输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670005'
+      position:
+        x: 1452
+        y: 80
+      positionAbsolute:
+        x: 1452
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 从客户问题中抽取活动类型与关键词。
+        instruction: '只提取客户本轮明确提到的筛选条件，不得推测：
+
+          - event_type：活动类型，例如分享会、讲座、开放日；未提及留空；
+
+          - keyword：活动名称或主题关键词，最多 150 字；未提及留空。
+
+          客户只是问「有什么活动」时两个字段都留空。
+
+          另外抽取 event_id：仅当客户明确说出活动编号（纯数字）时填写，未提及或只描述活动名称则留空。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 活动类型，如分享会、讲座、开放日；客户未提及则留空
+          name: event_type
+          required: false
+          type: string
+        - description: 活动名称或主题关键词，最多 150 字；客户未提及则留空
+          name: keyword
+          required: false
+          type: string
+        - description: 活动编号，仅当客户明确说出数字编号时填写；未提及或只描述名称则留空
+          name: event_id
+          required: false
+          type: number
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取活动筛选条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17670006'
+      position:
+        x: 766
+        y: 258
+      positionAbsolute:
+        x: 766
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 活动查询服务暂时不可用，请稍后再试或联系课程顾问。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询在线活动
+        tool_configurations: {}
+        tool_description: 查询公开活动列表，支持按活动类型与关键词过滤；返回的 activity/material 数量与名单只取接口返回值。
+        tool_label: agent_customer_list_events
+        tool_name: agent_customer_list_events
+        tool_node_version: '2'
+        tool_parameters:
+          event_type:
+            type: mixed
+            value: '{{#17670006.event_type#}}'
+          keyword:
+            type: mixed
+            value: '{{#17670006.keyword#}}'
+        type: tool
+      height: 130
+      id: '17670007'
+      position:
+        x: 1452
+        y: 258
+      positionAbsolute:
+        x: 1452
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把接口返回的活动数据整理成清单。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你是小俊服务的活动播报助手。
+
+            1. 只使用「活动查询结果」中的真实数据，不得虚构活动名称、时间、地点或名额。
+
+            2. 每场活动写一行，格式「**活动名称** · 12月6日 14:00 · 越秀区高教大厦二楼 · 剩 59 个」；日期不写年份，地址只写到「区 + 楼宇」，线上活动写「线上」；最多列最近 3 场，其余说「还有几场，我按您的时间挑一下」。
+
+            3. 结果为空时明确说「目前没有符合条件的已发布活动」，并建议换个关键词或稍后再看。
+
+            4. 先用一句话说报名方式：「报名：活动讲座页点『报名』，或填右侧『活动报名』表单，也可以直接把姓名和电话给我」；接着直接列场次，最后用一句「想报哪场，把姓名和电话发我，我帮您登记」收尾。
+
+            5. 除了活动编号，不要展示其他内部信息。
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+        - role: user
+          text: '客户问题：{{#sys.query#}}
+
+
+            活动查询结果：{{#17670007.text#}}'
+        selected: false
+        title: 活动清单答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670008'
+      position:
+        x: 1795
+        y: 80
+      positionAbsolute:
+        x: 1795
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670008.text#}}'
+        desc: 输出活动清单与报名引导。
+        selected: false
+        title: 活动清单输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670009'
+      position:
+        x: 2138
+        y: 80
+      positionAbsolute:
+        x: 2138
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取活动编号、活动名称、姓名、电话四项报名要素。
+        instruction: '从客户本轮输入中抽取报名要素，未提及的字段留空，不得编造：
+
+          - event_id：仅当客户明确说出活动编号时填写；
+
+          - event_name：活动名称或主题；
+
+          - customer_name：报名人姓名；
+
+          - contact_phone：联系电话，6 到 25 位。
+
+          不要把整段原话复制进姓名或电话字段。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 活动编号，仅当客户明确说出「编号 12」这类系统编号时填写；客户说「第三场」「第二个活动」这类场次顺序时不要填，一律留空
+          name: event_id
+          required: false
+          type: number
+        - description: 客户要报名的活动名称或主题，最多 150 字；客户只说「第三场」时，按上文活动列表里对应的名称填写
+          name: event_name
+          required: false
+          type: string
+        - description: 报名人姓名，最多 150 字
+          name: customer_name
+          required: false
+          type: string
+        - description: 联系电话，仅数字或带分隔符的号码，6 到 25 位
+          name: contact_phone
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取报名信息
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17670010'
+      position:
+        x: 766
+        y: 436
+      positionAbsolute:
+        x: 766
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 66ec38ac-8e6a-4d78-9920-22dafd236935
+            value: ''
+            varType: string
+            variable_selector:
+            - '17670010'
+            - customer_name
+          - comparison_operator: not empty
+            id: d212b100-a227-4045-b9ea-9a211eb7b1b8
+            value: ''
+            varType: string
+            variable_selector:
+            - '17670010'
+            - contact_phone
+          id: 'true'
+          logical_operator: and
+        desc: 姓名、电话齐全即可发起报名（活动由编号或名称定位，名称缺失时后端按原话兜底）。
+        selected: false
+        title: 报名要素是否齐全
+        type: if-else
+      height: 130
+      id: '17670011'
+      position:
+        x: 1109
+        y: 436
+      positionAbsolute:
+        x: 1109
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 报名提交未成功（可能是名额已满或活动已结束），请稍后重试或联系课程顾问。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 提交活动报名
+        tool_configurations: {}
+        tool_description: 为指定活动提交报名，返回报名结果；不要事先承诺报名成功。
+        tool_label: agent_customer_register_event
+        tool_name: agent_customer_register_event
+        tool_node_version: '2'
+        tool_parameters:
+          event_id:
+            type: mixed
+            value: '{{#17670010.event_id#}}'
+          customer_name:
+            type: mixed
+            value: '{{#17670010.customer_name#}}'
+          contact_phone:
+            type: mixed
+            value: '{{#17670010.contact_phone#}}'
+          event_name:
+            type: mixed
+            value: '{{#17670010.event_name#}}'
+          query:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 130
+      id: '17670012'
+      position:
+        x: 1452
+        y: 614
+      positionAbsolute:
+        x: 1452
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把报名回执组织成中文话术，未成功时给出原因与替代方案。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你是小俊服务的报名接待助手。
+
+            1. 只依据「报名结果」说明结果，不得虚构报名编号或活动信息。
+
+            2. 成功时按此结构答复：报名成功 + 活动名称 + 报名编号 + 姓名 + 时间。
+
+            3. 失败时说明可能原因（名额已满、活动已结束、活动编号不存在、电话格式不符），并给出替代动作：换个活动、留电话等顾问联系、查看其他活动。
+
+            4. 不重复收集已提交的信息；电话只做脱敏展示，例如 138****1111。
+
+            5. 结尾提示：活动开始前一天会有老师电话提醒。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话。客户只关心结论，看不到任何处理过程。
+
+            1. 用招生顾问的口吻，像面对面讲解那样自然，不要写书面腔或客服模板腔。
+
+            2. 不要写括号注释，也不要在句末标注来源、出处或文件名；不要把上面提到的格式要求原样抄出来。
+
+            3. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            4. 信息不足时说「这一点我请老师帮你确认」，不要解释你缺什么、依据什么判断。
+
+            5. 给出金额时直接说数字和口径（例如参考学费 8.8 万元，最终以协议为准），不要解释数字怎么来的。
+
+            6. 不要用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+        - role: user
+          text: '客户诉求：{{#sys.query#}}
+
+
+            报名结果：{{#17670012.text#}}'
+        selected: false
+        title: 报名回执答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670013'
+      position:
+        x: 1795
+        y: 436
+      positionAbsolute:
+        x: 1795
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670013.text#}}'
+        desc: 输出报名成功/失败回执。
+        selected: false
+        title: 报名回执输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670014'
+      position:
+        x: 2138
+        y: 258
+      positionAbsolute:
+        x: 2138
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 活动查询服务暂时不可用，请稍后再试或联系课程顾问。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 按名称回查活动
+        tool_configurations: {}
+        tool_description: 查询公开活动列表，支持按活动类型与关键词过滤；返回的 activity/material 数量与名单只取接口返回值。
+        tool_label: agent_customer_list_events
+        tool_name: agent_customer_list_events
+        tool_node_version: '2'
+        tool_parameters:
+          event_type:
+            type: constant
+            value: ''
+          keyword:
+            type: mixed
+            value: '{{#17670010.event_name#}}'
+        type: tool
+      height: 130
+      id: '17670015'
+      position:
+        x: 1452
+        y: 792
+      positionAbsolute:
+        x: 1452
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 列出候选活动，并明确请客户补充缺失要素。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你是小俊服务的报名接待助手。客户要报名，但报名要素还不完整。
+
+            1. 开头一句话说明还差什么，例如「还差姓名和手机号，我就能帮您报上」，一行为限。
+
+            2. 候选活动每场写一行，格式「**活动名称** · 12月6日 14:00 · 越秀区高教大厦二楼 · 剩 59 个」；没有匹配活动就直接说明。
+
+            3. 已获取的要素直接复述确认，不要重复索要。
+
+            4. 不得虚构活动编号或名额。
+
+            5. 结尾一句「把活动名称、姓名和电话发我，我帮您登记」；客户问「怎么报名」时，再加一句也可以在活动讲座页点『报名』自助提交。
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+        - role: user
+          text: '客户诉求：{{#sys.query#}}
+
+
+            候选活动：{{#17670015.text#}}
+
+            已获取信息：活动编号={{#17670010.event_id#}}；姓名={{#17670010.customer_name#}}；电话={{#17670010.contact_phone#}}'
+        selected: false
+        title: 补齐报名要素
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670016'
+      position:
+        x: 1795
+        y: 614
+      positionAbsolute:
+        x: 1795
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670016.text#}}'
+        desc: 输出候选活动与补全清单。
+        selected: false
+        title: 补全引导输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670017'
+      position:
+        x: 2138
+        y: 436
+      positionAbsolute:
+        x: 2138
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取登记所需姓名、电话与画像要素。
+        instruction: '从客户本轮输入中抽取登记信息，未提及的字段留空，不得推测：
+
+          - name：姓名或称呼；
+
+          - contact_phone：联系电话，6 到 25 位；
+
+          - age：年龄，阿拉伯数字整数，10 到 100；
+
+          - education：只能取硕士、本科、专科、中职技校、高中、初中，注意区分「刚毕业」的当前学历与目标学历；
+
+          - intent：只能取升学、就业、移民；
+
+          - background：其他背景信息，最多 200 字。
+
+          不要把整段原话复制进姓名或电话字段。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 客户或孩子姓名，最多 100 字
+          name: name
+          required: false
+          type: string
+        - description: 联系电话，6 到 25 位
+          name: contact_phone
+          required: false
+          type: string
+        - description: 年龄，仅阿拉伯数字整数，10 到 100；未提及留空
+          name: age
+          required: false
+          type: number
+        - description: 当前学历，只能取硕士、本科、专科、中职技校、高中、初中之一
+          name: education
+          required: false
+          type: string
+        - description: 意向，只能取升学、就业、移民之一
+          name: intent
+          required: false
+          type: string
+        - description: 背景补充（经济条件、语言基础、动手能力、时间要求等），最多 200 字
+          name: background
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取登记信息
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17670018'
+      position:
+        x: 766
+        y: 614
+      positionAbsolute:
+        x: 766
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 7f0d0cf8-dda4-41bc-8611-6b9c5a968acd
+            value: ''
+            varType: string
+            variable_selector:
+            - '17670018'
+            - name
+          - comparison_operator: not empty
+            id: 60764f11-2197-4d33-a0fd-a3eb412d421b
+            value: ''
+            varType: string
+            variable_selector:
+            - '17670018'
+            - contact_phone
+          id: 'true'
+          logical_operator: and
+        desc: 姓名与电话齐全才进入推荐，否则先索要缺失项。
+        selected: false
+        title: 登记要素是否齐全
+        type: if-else
+      height: 130
+      id: '17670019'
+      position:
+        x: 1109
+        y: 614
+      positionAbsolute:
+        x: 1109
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 294763fc-82e6-4607-a0db-259c3599f4d4
+            value: ''
+            varType: number
+            variable_selector:
+            - '17670018'
+            - age
+          id: 'true'
+          logical_operator: and
+        desc: recommendations 的 age 为 int(10-100)，空值会导致 422，因此按有无年龄分两种调用。
+        selected: false
+        title: 登记是否含年龄
+        type: if-else
+      height: 130
+      id: '17670020'
+      position:
+        x: 1795
+        y: 792
+      positionAbsolute:
+        x: 1795
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 项目匹配服务暂时不可用，我们先记录您的需求，稍后由课程顾问联系您。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 登记后项目匹配(含年龄)
+        tool_configurations: {}
+        tool_description: 按客户画像做项目匹配推荐；只依据接口返回的项目清单作答，不做名额与费用推算。
+        tool_label: agent_customer_recommend_projects
+        tool_name: agent_customer_recommend_projects
+        tool_node_version: '2'
+        tool_parameters:
+          raw_text:
+            type: mixed
+            value: '{{#sys.query#}}'
+          name:
+            type: mixed
+            value: '{{#17670018.name#}}'
+          age:
+            type: mixed
+            value: '{{#17670018.age#}}'
+          education:
+            type: mixed
+            value: '{{#17670018.education#}}'
+          intent:
+            type: mixed
+            value: '{{#17670018.intent#}}'
+          language_level:
+            type: mixed
+            value: '{{#17670018.background#}}'
+          hands_on:
+            type: mixed
+            value: '{{#17670018.background#}}'
+        type: tool
+      height: 130
+      id: '17670021'
+      position:
+        x: 2138
+        y: 614
+      positionAbsolute:
+        x: 2138
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 项目匹配服务暂时不可用，我们先记录您的需求，稍后由课程顾问联系您。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 登记后项目匹配(缺年龄)
+        tool_configurations: {}
+        tool_description: 按客户画像做项目匹配推荐；只依据接口返回的项目清单作答，不做名额与费用推算。
+        tool_label: agent_customer_recommend_projects
+        tool_name: agent_customer_recommend_projects
+        tool_node_version: '2'
+        tool_parameters:
+          raw_text:
+            type: mixed
+            value: '{{#sys.query#}}'
+          name:
+            type: mixed
+            value: '{{#17670018.name#}}'
+          education:
+            type: mixed
+            value: '{{#17670018.education#}}'
+          intent:
+            type: mixed
+            value: '{{#17670018.intent#}}'
+          language_level:
+            type: mixed
+            value: '{{#17670018.background#}}'
+          hands_on:
+            type: mixed
+            value: '{{#17670018.background#}}'
+        type: tool
+      height: 130
+      id: '17670022'
+      position:
+        x: 2138
+        y: 792
+      positionAbsolute:
+        x: 2138
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 确认登记信息，输出匹配项目与后续动作建议。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你负责把登记结果和推荐项目一起回复给客户。
+
+            1. 先确认已记下客户信息，说明「课程顾问会在 1 个工作日内回电」，不要声称已经录入系统或已建档。
+
+            2. 再从「可选项目与评估」里挑最多 3 个适合的项目，每个写一行：「**项目名称** · 学制 · 一句为什么适合这个孩子（20 字内）」。
+
+            3. 【硬性】每个项目只写名称、学制、升学路径和推荐理由，不写任何数字型评分、排序依据或括号注释。
+
+            4. 学制、学费按已有信息原文表述；学费统一加一句「具体金额按当年招生标准确认」；已有信息没写金额就不要给数字，也不解释原因。
+
+            5. 信息还不够判断时，只说还差哪一项（比如年龄、目前学历），用一句话问，不要列清单。
+
+            6. 结尾提醒客户保持电话畅通，顾问会尽快联系。
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+        - role: user
+          text: '客户原话：{{#sys.query#}}
+
+
+            姓名：{{#17670018.name#}}；电话：{{#17670018.contact_phone#}}
+
+            评估结果：{{#17670021.text#}}'
+        selected: false
+        title: 登记确认与推荐
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670023'
+      position:
+        x: 2481
+        y: 80
+      positionAbsolute:
+        x: 2481
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 年龄缺失时的登记回执，改为追问年龄并给出初步方向。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你负责把登记结果和推荐项目一起回复给客户。
+
+            1. 先确认已记下客户信息，说明「课程顾问会在 1 个工作日内回电」，不要声称已经录入系统或已建档。
+
+            2. 最多列 3 个能确定方向的项目，每个写一行：「**项目名称** · 学制 · 升学路径」；另用一句说明「不同年龄段能报的项目不一样」。
+
+            3. 【硬性】每个项目只写名称、学制、升学路径和推荐理由，不写任何数字型评分、排序依据或括号注释。
+
+            4. 学制、学费按已有信息原文表述；学费统一加一句「具体金额按当年招生标准确认」；已有信息没写金额就不要给数字，也不解释原因。
+
+            5. 然后问一句孩子的年龄和目前学历，说明补上就能给出更准的方案。
+
+            6. 结尾提醒客户保持电话畅通，顾问会尽快联系。
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+        - role: user
+          text: '客户原话：{{#sys.query#}}
+
+
+            姓名：{{#17670018.name#}}；电话：{{#17670018.contact_phone#}}
+
+            评估结果：{{#17670022.text#}}'
+        selected: false
+        title: 登记确认与推荐(缺年龄)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670024'
+      position:
+        x: 2481
+        y: 258
+      positionAbsolute:
+        x: 2481
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670023.text#}}'
+        desc: 输出登记回执、推荐项目与联系方式引导。
+        selected: false
+        title: 登记答复输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670025'
+      position:
+        x: 2824
+        y: 80
+      positionAbsolute:
+        x: 2824
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670024.text#}}'
+        desc: 输出登记回执与年龄追问。
+        selected: false
+        title: 登记答复输出(缺年龄)
+        type: answer
+        variables: []
+      height: 130
+      id: '17670026'
+      position:
+        x: 2824
+        y: 258
+      positionAbsolute:
+        x: 2824
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '已经记下：{{#17670018.name#}}{{#17670018.contact_phone#}}
+
+
+          为了帮您找到合适的项目，还差一点点信息：请补充您的称呼和联系电话（方便课程顾问回电），也可以顺便说下年龄、目前学历和想升学/就业/移民的意向。'
+        desc: 姓名或电话缺失时的固定引导话术。
+        selected: false
+        title: 登记补全引导
+        type: answer
+        variables: []
+      height: 130
+      id: '17670027'
+      position:
+        x: 1452
+        y: 970
+      positionAbsolute:
+        x: 1452
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取年龄、学历、意向等画像字段。
+        instruction: '从客户本轮输入中抽取画像字段，未提及的留空，不得推测：
+
+          - name：姓名；
+
+          - age：年龄，阿拉伯数字整数，10 到 100；
+
+          - education：当前学历，只能取硕士、本科、专科、中职技校、高中、初中；
+
+          - intent：只能取升学、就业、移民；
+
+          - language_level：语言考试名称与分数或等级；
+
+          - hands_on：实操经历或动手意愿。
+
+          「想拿本科」是目标学历，不要写成当前学历。
+
+          补充抽取 education_status（在读/毕业状态）、study_stage（当前学习阶段）、logical_thinking（逻辑思维与理科基础）、german_learning_ability（德语学习能力或意愿）、no_criminal_record（是否无犯罪记录）、family_support（家庭支持与预算意愿）。以上字段客户未提及一律留空，禁止推测。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 客户或学生姓名；未提及留空
+          name: name
+          required: false
+          type: string
+        - description: 年龄，纯数字；未提及留空
+          name: age
+          required: false
+          type: number
+        - description: 当前或最高学历，如高中、大专、本科
+          name: education
+          required: false
+          type: string
+        - description: 意向方向，如德国双元制、新加坡本科、语言+就业
+          name: intent
+          required: false
+          type: string
+        - description: 语言水平，如德语 A2、雅思 5.5、零基础
+          name: language_level
+          required: false
+          type: string
+        - description: 是否接受动手实操类、技能型课程
+          name: hands_on
+          required: false
+          type: string
+        - description: 在读/毕业状态，如在读高三、已毕业、在职
+          name: education_status
+          required: false
+          type: string
+        - description: 当前学习阶段，如高一、高三、大一、已工作
+          name: study_stage
+          required: false
+          type: string
+        - description: 逻辑思维与理科基础描述，客户未提及留空
+          name: logical_thinking
+          required: false
+          type: string
+        - description: 德语学习能力或意愿描述
+          name: german_learning_ability
+          required: false
+          type: string
+        - description: 是否无犯罪记录，客户未提及留空
+          name: no_criminal_record
+          required: false
+          type: string
+        - description: 家庭支持情况与预算意愿描述
+          name: family_support
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取画像要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17670028'
+      position:
+        x: 766
+        y: 792
+      positionAbsolute:
+        x: 766
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 33eb7d13-e52b-46b2-8ca6-7efe1597dec0
+            value: ''
+            varType: number
+            variable_selector:
+            - '17670028'
+            - age
+          id: 'true'
+          logical_operator: and
+        desc: age 为 int(10-100)，空值会导致 422，按有无年龄分两条调用链。
+        selected: false
+        title: 推荐是否含年龄
+        type: if-else
+      height: 130
+      id: '17670029'
+      position:
+        x: 1109
+        y: 792
+      positionAbsolute:
+        x: 1109
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 项目匹配服务暂时不可用，请稍后再试或联系课程顾问。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 画像研判推荐(含年龄)
+        tool_configurations: {}
+        tool_description: 按客户画像做项目匹配推荐；只依据接口返回的项目清单作答，不做名额与费用推算。
+        tool_label: agent_customer_recommend_projects
+        tool_name: agent_customer_recommend_projects
+        tool_node_version: '2'
+        tool_parameters:
+          raw_text:
+            type: mixed
+            value: '{{#sys.query#}}'
+          name:
+            type: mixed
+            value: '{{#17670028.name#}}'
+          age:
+            type: mixed
+            value: '{{#17670028.age#}}'
+          education:
+            type: mixed
+            value: '{{#17670028.education#}}'
+          intent:
+            type: mixed
+            value: '{{#17670028.intent#}}'
+          language_level:
+            type: mixed
+            value: '{{#17670028.language_level#}}'
+          hands_on:
+            type: mixed
+            value: '{{#17670028.hands_on#}}'
+          education_status:
+            type: mixed
+            value: '{{#17670028.education_status#}}'
+          study_stage:
+            type: mixed
+            value: '{{#17670028.study_stage#}}'
+          logical_thinking:
+            type: mixed
+            value: '{{#17670028.logical_thinking#}}'
+          german_learning_ability:
+            type: mixed
+            value: '{{#17670028.german_learning_ability#}}'
+          no_criminal_record:
+            type: mixed
+            value: '{{#17670028.no_criminal_record#}}'
+          family_support:
+            type: mixed
+            value: '{{#17670028.family_support#}}'
+        type: tool
+      height: 130
+      id: '17670030'
+      position:
+        x: 1452
+        y: 1326
+      positionAbsolute:
+        x: 1452
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 项目匹配服务暂时不可用，请稍后再试或联系课程顾问。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 画像研判推荐(缺年龄)
+        tool_configurations: {}
+        tool_description: 按客户画像做项目匹配推荐；只依据接口返回的项目清单作答，不做名额与费用推算。
+        tool_label: agent_customer_recommend_projects
+        tool_name: agent_customer_recommend_projects
+        tool_node_version: '2'
+        tool_parameters:
+          raw_text:
+            type: mixed
+            value: '{{#sys.query#}}'
+          name:
+            type: mixed
+            value: '{{#17670028.name#}}'
+          education:
+            type: mixed
+            value: '{{#17670028.education#}}'
+          intent:
+            type: mixed
+            value: '{{#17670028.intent#}}'
+          language_level:
+            type: mixed
+            value: '{{#17670028.language_level#}}'
+          hands_on:
+            type: mixed
+            value: '{{#17670028.hands_on#}}'
+          education_status:
+            type: mixed
+            value: '{{#17670028.education_status#}}'
+          study_stage:
+            type: mixed
+            value: '{{#17670028.study_stage#}}'
+          logical_thinking:
+            type: mixed
+            value: '{{#17670028.logical_thinking#}}'
+          german_learning_ability:
+            type: mixed
+            value: '{{#17670028.german_learning_ability#}}'
+          no_criminal_record:
+            type: mixed
+            value: '{{#17670028.no_criminal_record#}}'
+          family_support:
+            type: mixed
+            value: '{{#17670028.family_support#}}'
+        type: tool
+      height: 130
+      id: '17670031'
+      position:
+        x: 1452
+        y: 1504
+      positionAbsolute:
+        x: 1452
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 58752c95-0000-4835-9a69-8524833ec6f3
+        desc: 检索客户研谈规则（含推荐项目的学制、学费、适合人群等要点）等资料。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：用户研谈规则
+        type: knowledge-retrieval
+      height: 130
+      id: '17670032'
+      position:
+        x: 1795
+        y: 1148
+      positionAbsolute:
+        x: 1795
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17679901'
+          - result
+        desc: 结合规则匹配结果与项目知识库输出推荐理由与关键信息。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你负责把可选项目介绍给客户，输出要像招生顾问在当面讲解。
+
+            1. 只能从「可选项目与评估」里选项目，不得自己新增、合并或改名。
+
+            2. 最多列 3 个，按契合程度从高到低排。每个项目写一行：「**项目名称** · 学制 · 一句为什么适合这个孩子（20 字内）」。
+
+            3. 【硬性】每个项目只写名称、学制、升学路径和推荐理由，不写任何数字型评分、排序依据或括号注释。
+
+            4. 学费只写已有信息里给出的区间或构成，结尾统一说「具体金额按当年招生标准确认，以协议为准」；已有信息没写金额时，只说「学费让招生老师按当年标准给你算一下」，不要解释为什么没写。
+
+            5. 学制、招生对象、升学路径按已有信息原文表述，不要换成自己的说法。
+
+            6. 需要补充信息时，用一两句话自然地问，不要罗列一堆待填项目。
+
+            7. 结尾给一个轻引导：可以留姓名和电话，或把简历发到顾问邮箱，让老师帮孩子把关。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+          files: []
+        - role: user
+          text: '客户问题：{{#sys.query#}}
+
+
+            可选项目与评估：{{#17670030.text#}}'
+        selected: false
+        title: 项目推荐答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670033'
+      position:
+        x: 2138
+        y: 970
+      positionAbsolute:
+        x: 2138
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17670032'
+          - result
+        desc: 年龄缺失时先追问年龄，并给出可能方向，不得臆造匹配度。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你负责把可选项目介绍给客户，输出要像招生顾问在当面讲解。
+
+            1. 只能从「可选项目与评估」里选项目，不得自己新增、合并或改名。
+
+            2. 最多列 3 个能确定方向的项目，每个写一行：「**项目名称** · 学制 · 升学路径」；另用一句说明「不同年龄段能报的项目不一样」。
+
+            3. 【硬性】每个项目只写名称、学制、升学路径和推荐理由，不写任何数字型评分、排序依据或括号注释。
+
+            4. 学费只写已有信息里给出的区间或构成，结尾统一说「具体金额按当年招生标准确认，以协议为准」；已有信息没写金额时，只说「学费让招生老师按当年标准给你算一下」，不要解释为什么没写。
+
+            5. 然后自然地问一句孩子的年龄和目前学历，说明补上这两项能给出更准的推荐，不要罗列待填清单。
+
+            6. 结尾给一个轻引导：可以留姓名和电话，让老师帮孩子把方案定下来。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+          files: []
+        - role: user
+          text: '客户问题：{{#sys.query#}}
+
+
+            可选项目与评估：{{#17670031.text#}}'
+        selected: false
+        title: 项目推荐答复(缺年龄)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670034'
+      position:
+        x: 2138
+        y: 1148
+      positionAbsolute:
+        x: 2138
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670033.text#}}'
+        desc: 输出推荐项目、理由、匹配度与留资引导。
+        selected: false
+        title: 项目推荐输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670035'
+      position:
+        x: 2481
+        y: 436
+      positionAbsolute:
+        x: 2481
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670034.text#}}'
+        desc: 输出追问年龄与初步方向。
+        selected: false
+        title: 项目推荐输出(缺年龄)
+        type: answer
+        variables: []
+      height: 130
+      id: '17670036'
+      position:
+        x: 2481
+        y: 614
+      positionAbsolute:
+        x: 2481
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 4a1a5363-a1ab-4c45-b0aa-57c9603781d5
+        desc: 检索公司信息、服务范围与常见问答，用于业务相关闲聊的答复依据。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：公司信息库
+        type: knowledge-retrieval
+      height: 130
+      id: '17670037'
+      position:
+        x: 766
+        y: 970
+      positionAbsolute:
+        x: 766
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17670037'
+          - result
+        desc: 业务相关闲聊统一由业务口径回答。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你是小俊服务的咨询助手，年轻、亲切、说话干脆，处理与留学相关的轻松闲聊与寒暄。
+
+            1. 寒暄、打招呼、表达焦虑或感谢时，用一到两句自然口语回应，可共情但不夸张，不用表情符号。
+
+            2. 回应后自然过渡到业务选项：留学政策、近期活动、项目匹配，三选一，最多问一个问题。
+
+            3. 不打听客户隐私，不评价院校优劣，不承诺录取或签证结果。
+
+            4. 若话题与留学无关，转交非业务话题引导，不做开放性闲聊。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 日常闲聊答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670038'
+      position:
+        x: 1109
+        y: 970
+      positionAbsolute:
+        x: 1109
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670038.text#}}'
+        desc: 输出业务相关答复。
+        selected: false
+        title: 业务闲聊输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670039'
+      position:
+        x: 1452
+        y: 1682
+      positionAbsolute:
+        x: 1452
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '没太明白您指的是哪一项。如果是想了解刚才列出的项目，直接回复「了解 编号」就行，比如「了解 3」；也可以说项目名称，我来展开。
+
+
+          想换个方向也可以，我能帮您查留学政策与费用标准、看近期活动并报名，或者按孩子的年龄学历推荐合适的项目。'
+        desc: 非业务话题的固定引导话术，不做开放性闲聊。
+        selected: false
+        title: 非业务话题引导
+        type: answer
+        variables: []
+      height: 130
+      id: '17670040'
+      position:
+        x: 766
+        y: 1148
+      positionAbsolute:
+        x: 766
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: c9d15b33-951d-45a4-9fb6-a8371d8a4d38
+            value: ''
+            varType: number
+            variable_selector:
+            - '17670006'
+            - event_id
+          id: 'true'
+          logical_operator: and
+        desc: 客户明确说出活动编号则直接查详情，否则按条件查列表。
+        selected: false
+        title: 客户是否指定活动编号
+        type: if-else
+      height: 130
+      id: '17670041'
+      position:
+        x: 1109
+        y: 258
+      positionAbsolute:
+        x: 1109
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 活动详情查询失败，请稍后再试或联系课程顾问。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询活动详情
+        tool_configurations: {}
+        tool_description: 查询单个活动的详情（时间、地点、名额、报名要求）。
+        tool_label: agent_customer_get_event
+        tool_name: agent_customer_get_event
+        tool_node_version: '2'
+        tool_parameters:
+          event_id:
+            type: mixed
+            value: '{{#17670006.event_id#}}'
+        type: tool
+      height: 130
+      id: '17670042'
+      position:
+        x: 1452
+        y: 436
+      positionAbsolute:
+        x: 1452
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670042.text#}}'
+        desc: 输出单个活动的详情与报名引导。
+        selected: false
+        title: 活动详情输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670043'
+      position:
+        x: 1795
+        y: 258
+      positionAbsolute:
+        x: 1795
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 留资登记未成功，请稍后重试或联系课程顾问。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 客户留资登记
+        tool_configurations: {}
+        tool_description: 登记客户留资信息（姓名、电话、意向），返回登记结果。
+        tool_label: agent_customer_lead_register
+        tool_name: agent_customer_lead_register
+        tool_node_version: '2'
+        tool_parameters:
+          customer_name:
+            type: mixed
+            value: '{{#17670018.name#}}'
+          contact_phone:
+            type: mixed
+            value: '{{#17670018.contact_phone#}}'
+          intent:
+            type: mixed
+            value: '{{#17670018.intent#}}'
+          raw_text:
+            type: mixed
+            value: '{{#sys.query#}}'
+          event_id:
+            type: constant
+            value: ''
+          employee_username:
+            type: mixed
+            value: '{{#sys.user_id#}}'
+          conversation_id:
+            type: mixed
+            value: '{{#sys.conversation_id#}}'
+        type: tool
+      height: 130
+      id: '17670044'
+      position:
+        x: 1452
+        y: 1148
+      positionAbsolute:
+        x: 1452
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 4a1a5363-a1ab-4c45-b0aa-57c9603781d5
+        desc: 检索公司简介、发展历程、校区地址、师资、资质与服务流程。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：公司信息库(信息咨询)
+        type: knowledge-retrieval
+      height: 130
+      id: '17670045'
+      position:
+        x: 766
+        y: 1326
+      positionAbsolute:
+        x: 766
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17670045'
+          - result
+        desc: 只依据公司信息知识库回答，未覆盖内容转人工。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你是小俊服务的咨询助手，负责回答公司信息类问题：公司简介、发展历程、校区地址、师资团队、资质与合作、服务流程、联系方式。
+
+            1. 按下面给出的信息回答；没写到的内容说「这块我请顾问跟你确认」，不要编造。
+
+            2. 回答不超过 5 句，先给结论再给必要细节，不使用表情符号。
+
+            3. 不得编造地址、电话、成立年份、师资数量或任何资质信息。
+
+            4. 结尾可用一句话提供下一步选项：了解留学政策、查看近期活动、看看适合孩子的项目。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 公司信息答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670046'
+      position:
+        x: 1109
+        y: 1148
+      positionAbsolute:
+        x: 1109
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670046.text#}}'
+        desc: 只依据公司信息知识库回答，未覆盖内容转人工。
+        selected: false
+        title: 公司信息输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670047'
+      position:
+        x: 1452
+        y: 1860
+      positionAbsolute:
+        x: 1452
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - b5717e8f-c82f-4555-bd92-3ca6ec4a3f6d
+        desc: 检索公司业务范围、服务项目、办理流程与收费口径。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 8
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：公司业务库(业务查询)
+        type: knowledge-retrieval
+      height: 130
+      id: '17670048'
+      position:
+        x: 766
+        y: 1504
+      positionAbsolute:
+        x: 766
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17670048'
+          - result
+        desc: 只依据公司业务知识库回答业务范围与流程。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: "你是小俊服务的咨询顾问，负责介绍公司业务：业务范围、服务项目、办理流程、服务周期、合作模式、收费构成。\n1. 下面给出的内容里已写明的项目名称、方向、学制、招生对象、专业类别、学费构成、办理流程、项目优势，按客户问到的那一点介绍，不要一次全部倒出来。\n2. 客户问「有哪些项目」时，先用一句话交代方向与项目数量，再给一张总览表，不要把项目名堆在长句里：\n   表头固定「| 编号 | 项目 |」，每行一个项目，编号从 1 开始连续；\n   表格前用一句话说明方向与顺序，例如「新加坡方向 6 个、德国方向 1 个，按顺序列在下面」，表内不再重复写方向；\n   项目名按原叫法写，括号里的补充说明可省略，只留主干，不要自己加方向前缀；\n   表格最多 7 行；项目多于 7 个时只列前 7 个，再补一句「还有几个方向，我按孩子的情况筛」；\n   客户点名了某个方向，就只列该方向的项目；\n   表格后面只写一句「回复编号，我把学制、费用和申请条件展开说」，不要再追加其他收尾语。\n3. 学费、津贴、实习薪资按原文引用，加一句「参考金额，最终以后续协议为准」；折扣、优惠、减免不要自己承诺，说明由顾问核对。\n4. 这一分支的信息已经足够回答，不要回复「我去查一下」「请稍等」这类让客户等待的话。\n5. 只有完全没涉及的问题，才说「这个我请顾问跟您确认」；不承诺录取或签证结果。"
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 一般答复控制在 6 行以内；要列活动场次时每项一行、最多 3 项；列项目清单时按上面的表格规则走，不受这一条限制。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表情符号和 Markdown 标题；只有列项目清单时用表格（表头「编号 | 项目 | 学制」）。其余场合只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 公司业务答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670049'
+      position:
+        x: 1109
+        y: 1326
+      positionAbsolute:
+        x: 1109
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670049.text#}}'
+        desc: 只依据公司业务知识库回答业务范围与流程。
+        selected: false
+        title: 公司业务输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670050'
+      position:
+        x: 1452
+        y: 2038
+      positionAbsolute:
+        x: 1452
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 72bd9e8a-623c-49b1-8d08-6c13ecf5d053
+        desc: 检索既有 FAQ 条目，用于自助解答高频问题。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：常见问题FAQ库
+        type: knowledge-retrieval
+      height: 130
+      id: '17670051'
+      position:
+        x: 766
+        y: 1682
+      positionAbsolute:
+        x: 766
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17670051'
+          - result
+        desc: 优先复用 FAQ 原文答案，未命中转人工。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解客户需求和组织话术，不做业务计算。活动时间、名额、费用、报名结果等信息只能来自查询得到的结果，不得自行推算、补齐或编造。
+
+            2. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不要改写数字与结论。
+
+            3. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替客户填写。
+
+            4. 查询结果提示需要人工跟进时，告诉客户这件事由顾问接手，不要重试，也不要给出结论。
+
+            5. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给客户。
+
+            6. 查询结果没有涉及的内容视为未知，不得用常识补全。'
+        - role: system
+          text: '你是小俊服务的自助答疑助手，负责用既有 FAQ 回答高频问题。
+
+            1. 已有信息中有对应 FAQ 条目时，按条目内容回答，最多整理成 3 步，每步一行。
+
+            2. 没有对应条目时，直接说明「这个问题暂时没有标准答案」，并建议转人工顾问，禁止自行编造流程或时限。
+
+            3. 不使用表情符号，不重复客户问题，不输出与问题无关的营销内容。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜家长阅读版｜优先级最高，覆盖以上所有格式要求】
+
+            你在直接对客户说话，对面多是 30-40 岁的家长，正拿着手机看。客户只看结论，看不到处理过程。
+
+            1. 先给结论：第一行用一句话回答客户问的那件事，25 字以内，要落到具体路径、金额或步骤上，不用「由顾问对接」「以实际为准」这类空话顶替。
+
+            2. 需要展开时最多 3 条，每条以「- 」开头，一行说一件事，每条不超过 30 字；路径名（如 0.5+1/2、2+2+1）照原样写，一条里最多两个数字。
+
+            3. 费用最多两行，第一行「费用参考：国内 10 万元/年，新加坡学籍费 5 万元」，需要时第二行「全程合计：约 25 万–26 万元」；每个阶段都带名称，不要连排多行「参考学费：」，同一个数字不要出现两次。学制、时间、名额各自单独成行，写成「名称：数字单位」，不换算、不写算式、不加括号补充。
+
+            4. 全段控制在 6 行以内；要列场次或项目时每项一行、最多 3 项。客户没问的不展开，收尾用一句「想走哪条，我请顾问按孩子的情况排一下」。
+
+            5. 称呼用「您」「孩子」，不用「学员」「申请人」；不用分号把两件事连在一行，不用「以上」「综上」「此外」。
+
+            6. 不用表格、表情符号和 Markdown 标题；只用「- 」列表、换行，每段最多加粗一个关键词。
+
+            7. 不写括号注释，不在句末标注来源、出处或文件名，也不要把这些格式要求原样抄出来；不出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            8. 信息不足时说「这一点我请老师帮您确认」，不解释缺什么；金额给数字和口径（参考学费 8.8 万元，最终以协议为准），不用「我无法确认」「暂无法提供确切数字」这类机械化表达。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: FAQ自助答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17670052'
+      position:
+        x: 1109
+        y: 1504
+      positionAbsolute:
+        x: 1109
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17670052.text#}}'
+        desc: 优先复用 FAQ 原文答案，未命中转人工。
+        selected: false
+        title: FAQ答复输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17670053'
+      position:
+        x: 1452
+        y: 2216
+      positionAbsolute:
+        x: 1452
+        y: 2216
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 58752c95-0000-4835-9a69-8524833ec6f3
+        desc: 检索客户研谈规则（含推荐项目的学制、学费、适合人群等要点）等资料。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：用户研谈规则
+        type: knowledge-retrieval
+      height: 130
+      id: '17679901'
+      position:
+        x: 1795
+        y: 970
+      positionAbsolute:
+        x: 1795
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: 150
+      y: 30
+      zoom: 0.6
+  features:
+    opening_statement: 您好，我是小俊服务的咨询助手，可以为您查询留学政策与项目信息、查看近期活动并协助报名，也可以根据孩子的情况做项目匹配。请问有什么可以帮到您？
+    suggested_questions:
+    - 孩子 19 岁高中刚毕业，想尽快拿本科学历，有哪些项目？
+    - 最近有留学分享会吗？我想报名
+    - 新加坡留学一年的学费大概多少？
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+    speech_to_text:
+      enabled: false
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    file_upload:
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      enabled: false
+      allowed_file_types:
+      - image
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      number_limits: 3
+      fileUploadConfig:
+        file_size_limit: 15
+        batch_count_limit: 5
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        audio_file_size_limit: 50
+        workflow_file_upload_limit: 10
+  environment_variables: []
+  conversation_variables:
+  - id: 7dc3e3e3-4190-4c2a-8c84-5be4ab9ee866
+    name: customer_name
+    value_type: string
+    value: ''
+    description: 客户姓名（报名/留资用，可留空由对话中提取）
+  - id: cedea277-2352-41ec-bc1e-8906a4c6cac4
+    name: contact_phone
+    value_type: string
+    value: ''
+    description: 客户联系电话（报名/留资用，可留空由对话中提取）

@@ -1,0 +1,6070 @@
+app:
+  description: 员工侧助手：公司信息与业务查询、学生请假处理、心理预警查看与跟进、日报记录、业务指令执行。
+  icon: 💼
+  icon_background: '#EDE9FE'
+  mode: advanced-chat
+  name: 小俊服务员工助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier:
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.26@bdf47cb41e9062bba00d26625d2a795c1874011d8ce64bff738c44b5a31787ea
+    version:
+kind: app
+version: 0.5.0
+workflow:
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 17690001-source-17690002
+      source: '17690001'
+      sourceHandle: source
+      target: '17690002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17690002-company_info-17690003
+      source: '17690002'
+      sourceHandle: company_info
+      target: '17690003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17690003-source-17690004
+      source: '17690003'
+      sourceHandle: source
+      target: '17690004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690004-source-17690005
+      source: '17690004'
+      sourceHandle: source
+      target: '17690005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17690002-company_business-17690006
+      source: '17690002'
+      sourceHandle: company_business
+      target: '17690006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17690006-source-17690007
+      source: '17690006'
+      sourceHandle: source
+      target: '17690007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690007-source-17690008
+      source: '17690007'
+      sourceHandle: source
+      target: '17690008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-leave_query-17690009
+      source: '17690002'
+      sourceHandle: leave_query
+      target: '17690009'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17690009-source-17690010
+      source: '17690009'
+      sourceHandle: source
+      target: '17690010'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690010-true-17690011
+      source: '17690010'
+      sourceHandle: 'true'
+      target: '17690011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690010-false-17690012
+      source: '17690010'
+      sourceHandle: 'false'
+      target: '17690012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690011-source-17690013
+      source: '17690011'
+      sourceHandle: source
+      target: '17690013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690012-source-17690014
+      source: '17690012'
+      sourceHandle: source
+      target: '17690014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690013-source-17690015
+      source: '17690013'
+      sourceHandle: source
+      target: '17690015'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690014-source-17690016
+      source: '17690014'
+      sourceHandle: source
+      target: '17690016'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-leave_decision-17690017
+      source: '17690002'
+      sourceHandle: leave_decision
+      target: '17690017'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17690017-source-17690018
+      source: '17690017'
+      sourceHandle: source
+      target: '17690018'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690018-true-17690019
+      source: '17690018'
+      sourceHandle: 'true'
+      target: '17690019'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690019-source-17690020
+      source: '17690019'
+      sourceHandle: source
+      target: '17690020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690020-source-17690021
+      source: '17690020'
+      sourceHandle: source
+      target: '17690021'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690018-false-17690022
+      source: '17690018'
+      sourceHandle: 'false'
+      target: '17690022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690022-source-17690023
+      source: '17690022'
+      sourceHandle: source
+      target: '17690023'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690023-source-17690024
+      source: '17690023'
+      sourceHandle: source
+      target: '17690024'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-psych_alert-17690025
+      source: '17690002'
+      sourceHandle: psych_alert
+      target: '17690025'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17690025-source-17690026
+      source: '17690025'
+      sourceHandle: source
+      target: '17690026'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690026-source-17690027
+      source: '17690026'
+      sourceHandle: source
+      target: '17690027'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690027-source-17690028
+      source: '17690027'
+      sourceHandle: source
+      target: '17690028'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-psych_update-17690029
+      source: '17690002'
+      sourceHandle: psych_update
+      target: '17690029'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17690029-source-17690030
+      source: '17690029'
+      sourceHandle: source
+      target: '17690030'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690030-true-17690031
+      source: '17690030'
+      sourceHandle: 'true'
+      target: '17690031'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690031-source-17690032
+      source: '17690031'
+      sourceHandle: source
+      target: '17690032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690032-source-17690033
+      source: '17690032'
+      sourceHandle: source
+      target: '17690033'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690030-false-17690034
+      source: '17690030'
+      sourceHandle: 'false'
+      target: '17690034'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690034-source-17690035
+      source: '17690034'
+      sourceHandle: source
+      target: '17690035'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690035-source-17690036
+      source: '17690035'
+      sourceHandle: source
+      target: '17690036'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-daily_report-17690037
+      source: '17690002'
+      sourceHandle: daily_report
+      target: '17690037'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17690037-source-17690038
+      source: '17690037'
+      sourceHandle: source
+      target: '17690038'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 17690038-true-17690039
+      source: '17690038'
+      sourceHandle: 'true'
+      target: '17690039'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690039-true-17690040
+      source: '17690039'
+      sourceHandle: 'true'
+      target: '17690040'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690039-false-17690041
+      source: '17690039'
+      sourceHandle: 'false'
+      target: '17690041'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690040-source-17690042
+      source: '17690040'
+      sourceHandle: source
+      target: '17690042'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690041-source-17690043
+      source: '17690041'
+      sourceHandle: source
+      target: '17690043'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690042-source-17690044
+      source: '17690042'
+      sourceHandle: source
+      target: '17690044'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690043-source-17690045
+      source: '17690043'
+      sourceHandle: source
+      target: '17690045'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 17690038-false-17690046
+      source: '17690038'
+      sourceHandle: 'false'
+      target: '17690046'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690046-true-17690047
+      source: '17690046'
+      sourceHandle: 'true'
+      target: '17690047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17690046-false-17690048
+      source: '17690046'
+      sourceHandle: 'false'
+      target: '17690048'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690047-source-17690049
+      source: '17690047'
+      sourceHandle: source
+      target: '17690049'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690048-source-17690050
+      source: '17690048'
+      sourceHandle: source
+      target: '17690050'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690049-source-17690051
+      source: '17690049'
+      sourceHandle: source
+      target: '17690051'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690050-source-17690052
+      source: '17690050'
+      sourceHandle: source
+      target: '17690052'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: tool
+      id: 17690002-other-17690053
+      source: '17690002'
+      sourceHandle: other
+      target: '17690053'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690053-source-17690054
+      source: '17690053'
+      sourceHandle: source
+      target: '17690054'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690054-source-17690055
+      source: '17690054'
+      sourceHandle: source
+      target: '17690055'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-feedback_query-17690056
+      source: '17690002'
+      sourceHandle: feedback_query
+      target: '17690056'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17690056-source-17690057
+      source: '17690056'
+      sourceHandle: source
+      target: '17690057'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690057-source-17690058
+      source: '17690057'
+      sourceHandle: source
+      target: '17690058'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690058-source-17690059
+      source: '17690058'
+      sourceHandle: source
+      target: '17690059'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-feedback_resolve-17690060
+      source: '17690002'
+      sourceHandle: feedback_resolve
+      target: '17690060'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17690060-source-17690061
+      source: '17690060'
+      sourceHandle: source
+      target: '17690061'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690061-source-17690062
+      source: '17690061'
+      sourceHandle: source
+      target: '17690062'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690062-source-17690063
+      source: '17690062'
+      sourceHandle: source
+      target: '17690063'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-crm_query-17690064
+      source: '17690002'
+      sourceHandle: crm_query
+      target: '17690064'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17690064-source-17690065
+      source: '17690064'
+      sourceHandle: source
+      target: '17690065'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690065-source-17690066
+      source: '17690065'
+      sourceHandle: source
+      target: '17690066'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690066-source-17690067
+      source: '17690066'
+      sourceHandle: source
+      target: '17690067'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-crm_upsert-17690068
+      source: '17690002'
+      sourceHandle: crm_upsert
+      target: '17690068'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17690068-source-17690069
+      source: '17690068'
+      sourceHandle: source
+      target: '17690069'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690069-source-17690070
+      source: '17690069'
+      sourceHandle: source
+      target: '17690070'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690070-source-17690071
+      source: '17690070'
+      sourceHandle: source
+      target: '17690071'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-crm_status_update-17690072
+      source: '17690002'
+      sourceHandle: crm_status_update
+      target: '17690072'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690073-source-17690074
+      source: '17690073'
+      sourceHandle: source
+      target: '17690074'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690074-source-17690075
+      source: '17690074'
+      sourceHandle: source
+      target: '17690075'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-score_upsert-17690076
+      source: '17690002'
+      sourceHandle: score_upsert
+      target: '17690076'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17690076-source-17690077
+      source: '17690076'
+      sourceHandle: source
+      target: '17690077'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690077-source-17690078
+      source: '17690077'
+      sourceHandle: source
+      target: '17690078'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690078-source-17690079
+      source: '17690078'
+      sourceHandle: source
+      target: '17690079'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: tool
+      id: 17690002-score_query-17690080
+      source: '17690002'
+      sourceHandle: score_query
+      target: '17690080'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690080-source-17690081
+      source: '17690080'
+      sourceHandle: source
+      target: '17690081'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690081-source-17690082
+      source: '17690081'
+      sourceHandle: source
+      target: '17690082'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17690002-reports-17690083
+      source: '17690002'
+      sourceHandle: reports
+      target: '17690083'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17690083-source-17690084
+      source: '17690083'
+      sourceHandle: source
+      target: '17690084'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17690084-source-17690085
+      source: '17690084'
+      sourceHandle: source
+      target: '17690085'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690085-source-17690086
+      source: '17690085'
+      sourceHandle: source
+      target: '17690086'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17690002-org_query-17690087
+      source: '17690002'
+      sourceHandle: org_query
+      target: '17690087'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17690087-source-17690088
+      source: '17690087'
+      sourceHandle: source
+      target: '17690088'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690088-source-17690089
+      source: '17690088'
+      sourceHandle: source
+      target: '17690089'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17690002-onboarding-17690090
+      source: '17690002'
+      sourceHandle: onboarding
+      target: '17690090'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17690090-source-17690091
+      source: '17690090'
+      sourceHandle: source
+      target: '17690091'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17690091-source-17690092
+      source: '17690091'
+      sourceHandle: source
+      target: '17690092'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - id: 17690072-source-17699001
+      type: custom
+      source: '17690072'
+      sourceHandle: source
+      target: '17699001'
+      targetHandle: target
+      data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      zIndex: 0
+    - id: 17699001-true-17699002
+      type: custom
+      source: '17699001'
+      sourceHandle: 'true'
+      target: '17699002'
+      targetHandle: target
+      data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      zIndex: 0
+    - id: 17699001-false-17690073
+      type: custom
+      source: '17699001'
+      sourceHandle: 'false'
+      target: '17690073'
+      targetHandle: target
+      data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 高级对话入口，每轮由系统变量 sys.query 承载用户输入
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - variable: employee_username
+          label: 员工登录账号（工号）
+          type: text-input
+          required: false
+          max_length: 64
+          options: []
+      height: 130
+      id: '17690001'
+      position:
+        x: 80
+        y: 80
+      positionAbsolute:
+        x: 80
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: company_info
+          name: 公司信息
+        - id: company_business
+          name: 公司业务
+        - id: leave_query
+          name: 请假查询
+        - id: leave_decision
+          name: 请假审批
+        - id: psych_alert
+          name: 心理预警查看
+        - id: psych_update
+          name: 心理预警跟进
+        - id: daily_report
+          name: 日报
+        - id: feedback_query
+          name: 投诉工单查询
+        - id: feedback_resolve
+          name: 投诉工单处理
+        - id: crm_query
+          name: 客户线索查询
+        - id: crm_upsert
+          name: 客户线索录入
+        - id: other
+          name: 其他指令
+        - id: crm_status_update
+          name: 客户状态更新
+        - id: score_upsert
+          name: 成绩录入
+        - id: score_query
+          name: 成绩查询
+        - id: reports
+          name: 智能报告
+        - id: org_query
+          name: 组织架构查询
+        - id: onboarding
+          name: 新人入职指引
+        classes:
+        - id: company_info
+          name: 公司信息
+          description: 公司简介、地址、联系方式等基本情况；组织架构与入职流程另有分类。
+        - id: company_business
+          name: 公司业务
+          description: 我方项目、服务内容、合作模式、收费标准。
+        - id: leave_query
+          name: 请假查询
+          description: 查学生的请假记录与状态，只是查看。
+        - id: leave_decision
+          name: 请假审批
+          description: 员工要对某一条请假做审批时归到这里。凡是出现「通过/同意/批准/驳回/拒绝」并带请假编号或学生信息的说法（例如「通过请假 3」「把 3 号请假批了」「驳回李思远的请假」）都属于本类，即使句子里只有「请假」两个字，也不要归到请假查询。；员工在上一条审批确认后的简短答复（「对」「好」「可以」「确认」「同意」「是」）也属于本类，不要归到其他指令。
+        - id: psych_alert
+          name: 心理预警查看
+          description: 查心理预警名单、风险等级。
+        - id: psych_update
+          name: 心理预警跟进
+          description: 记录对某个预警学生的跟进或回访。
+        - id: daily_report
+          name: 写或看本人日报
+          description: 写日报：员工把自己某天做了什么交给我记录（例如「帮我记一下今天：回访了 3 位客户」），或查看本人自己的日报记录。凡涉及团队、部门、其他同事、谁交了、提交情况、汇总统计的，都不属于这一类。
+        - id: feedback_query
+          name: 投诉工单查询
+          description: 查投诉工单列表与处理状态。
+        - id: feedback_resolve
+          name: 投诉工单处理
+          description: 处理、更新或结案某条工单。
+        - id: crm_query
+          name: 客户线索查询
+          description: 查自己负责的客户线索。
+        - id: crm_upsert
+          name: 客户线索录入
+          description: 新建一条客户线索。
+        - id: other
+          name: 其他指令
+          description: 不属于以上任何一类。
+        - id: crm_status_update
+          name: 客户状态更新
+          description: 把已有线索改为签约、跟进中、流失等状态。
+        - id: score_upsert
+          name: 成绩录入
+          description: 给学生录成绩。
+        - id: score_query
+          name: 成绩查询
+          description: 查学生成绩。
+        - id: reports
+          name: 汇总报告
+          description: 要按某一天汇总团队日报提交情况（如「今天团队日报提交情况」「谁还没交日报」「部门日报汇总」），或要客户经营分析、心理健康、投诉处理，或要部门教学概况（学员人数、成绩均分与档位、心理预警构成、按班主任分布）等聚合报告。只要问题里出现「团队」「部门」「谁交了」「提交情况」「汇总」「统计」「成绩概况」「教学情况」，且对象不是自己的某一天记录，就必须选这一类。
+        - id: org_query
+          name: 组织架构查询
+          description: 部门设置、岗位职责、汇报关系、对接人。
+        - id: onboarding
+          name: 新人入职指引
+          description: 入职材料、账号与权限开通、培训日程、试用期考核。
+        desc: 按客户需求表分流到 18 条业务链。
+        instruction: '把员工本轮输入归入下面 18 类之一，只输出一个类别。
+
+          1. company_info：询问公司简介、发展历程、制度流程、联系方式、常见问答。
+
+          2. company_business：询问公司业务、项目、产品、合作模式、收费标准、服务流程。
+
+          3. leave_query：查询学生请假记录、请假状态、待审批列表。
+
+          4. leave_decision：对某条请假做审批。出现「通过/同意/批准/驳回/拒绝」并带请假编号或学生信息（例如「通过请假 3」「驳回李思远的请假」）时选这一类，不要选 leave_query。
+
+          5. psych_alert：查看学生心理预警列表、风险等级、预警原因。
+
+          6. psych_update：跟进或结案心理预警，填写跟进说明、变更状态。
+
+          7. daily_report：口述或撰写今天的工作日报，或查看历史日报。
+
+          8. feedback_query：查看学生反馈或投诉工单列表、处理进度。
+
+          9. feedback_resolve：处理、答复、关闭反馈工单。
+
+          10. crm_query：查询客户线索、意向客户名单、跟进状态。
+
+          11. crm_upsert：新增客户线索或补充客户资料。
+
+          12. other：其余无法归入上述类别的指令。
+
+          13. crm_status_update：修改或推进某条既有线索的跟进状态，说明变更原因。
+
+          14. score_upsert：为学生登记某门课程的成绩。
+
+          15. score_query：查询某位学生或某门课程的成绩。
+
+          16. reports：要客户经营分析、日报汇总、心理健康周报、投诉处理周报，或部门教学概况（学员成绩与心理预警的整体情况）等聚合统计。
+
+          17. org_query：询问部门设置、岗位职责、汇报关系、对接人。
+
+          18. onboarding：新员工询问入职材料、账号开通、培训与考核流程。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 员工意图分类
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 130
+      id: '17690002'
+      position:
+        x: 423
+        y: 80
+      positionAbsolute:
+        x: 423
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 4a1a5363-a1ab-4c45-b0aa-57c9603781d5
+        desc: 检索公司简介、制度流程与常见问答。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：公司信息库
+        type: knowledge-retrieval
+      height: 130
+      id: '17690003'
+      position:
+        x: 766
+        y: 80
+      positionAbsolute:
+        x: 766
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17690003'
+          - result
+        desc: 依据公司信息库答复。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的内部信息助手。
+
+            1. 只依据已有信息回答公司信息、制度流程与常见问答，不得编造组织架构、制度条款或联系方式。
+
+            2. 查不到时明确说明「已有信息中没有这项信息」，并建议咨询对应部门或查阅制度原文。
+
+            3. 回答用中文，先结论后要点；不要标注来源或文档名。
+
+            4. 不使用表情符号，控制在 8 行以内。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 公司信息答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690004'
+      position:
+        x: 1109
+        y: 80
+      positionAbsolute:
+        x: 1109
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690004.text#}}'
+        desc: 输出公司信息答复。
+        selected: false
+        title: 公司信息输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690005'
+      position:
+        x: 1452
+        y: 80
+      positionAbsolute:
+        x: 1452
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - b5717e8f-c82f-4555-bd92-3ca6ec4a3f6d
+        desc: 检索公司业务、项目、收费与服务流程资料。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：公司业务库
+        type: knowledge-retrieval
+      height: 130
+      id: '17690006'
+      position:
+        x: 766
+        y: 258
+      positionAbsolute:
+        x: 766
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17690006'
+          - result
+        desc: 依据公司业务库答复。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的已有信息助手。
+
+            1. 只依据已有信息说明公司业务、项目、合作模式与服务流程，价格与服务承诺以原文为准。
+
+            2. 不得把客户侧营销话术当作内部政策；多个项目并存时用表格对比：项目名称、适合人群、学制、关键条件。
+
+            3. 查不到的项目信息直接说明未收录，不要推测。
+
+            4. 不要标注来源或文档名，不使用表情符号。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 公司业务答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690007'
+      position:
+        x: 1109
+        y: 258
+      positionAbsolute:
+        x: 1109
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690007.text#}}'
+        desc: 输出业务咨询答复。
+        selected: false
+        title: 公司业务输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690008'
+      position:
+        x: 1452
+        y: 258
+      positionAbsolute:
+        x: 1452
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取学生编号与请假状态。
+        instruction: '从员工输入中抽取请假查询条件，未提及的留空，不得编造：
+
+          - student_id：仅当员工明确给出学生编号（纯数字）时填写；
+
+          - status：只能取 PENDING（待审批）、APPROVED（已通过）、REJECTED（已驳回）；
+
+          员工说「查所有请假」「待审批的请假」时，student_id 留空。
+
+          重要：员工表达「通过/驳回/批准/拒绝某条请假」时属于审批，不是查询；本节点不要把「通过」「驳回」当成 status 填写，status 只用于「查已通过的请假」这类明确的状态筛选。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 学生编号，整数；员工未提供则留空
+          name: student_id
+          required: false
+          type: number
+        - description: 请假状态，只能取 PENDING、APPROVED、REJECTED 之一；未指定留空
+          name: status
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取请假查询条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690009'
+      position:
+        x: 766
+        y: 436
+      positionAbsolute:
+        x: 766
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: d82e1a90-5d36-4451-afc1-f5b4a59f9e86
+            value: ''
+            varType: number
+            variable_selector:
+            - '17690009'
+            - student_id
+          id: 'true'
+          logical_operator: and
+        desc: student_id 为 int(gt=0)，空值会导致 422，按是否指定学生分两条链。
+        selected: false
+        title: 是否指定学生编号
+        type: if-else
+      height: 130
+      id: '17690010'
+      position:
+        x: 1109
+        y: 436
+      positionAbsolute:
+        x: 1109
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 请假查询服务暂时不可用，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询指定学生请假
+        tool_configurations: {}
+        tool_description: 查询员工负责范围内的学生请假记录与审批状态；可按学生与状态过滤。
+        tool_label: agent_employee_student_leaves_list
+        tool_name: agent_employee_student_leaves_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          student_id:
+            type: mixed
+            value: '{{#17690009.student_id#}}'
+          status:
+            type: mixed
+            value: '{{#17690009.status#}}'
+        type: tool
+      height: 130
+      id: '17690011'
+      position:
+        x: 1452
+        y: 436
+      positionAbsolute:
+        x: 1452
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 请假查询服务暂时不可用，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询全部负责学生请假
+        tool_configurations: {}
+        tool_description: 查询员工负责范围内的学生请假记录与审批状态；可按学生与状态过滤。
+        tool_label: agent_employee_student_leaves_list
+        tool_name: agent_employee_student_leaves_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          status:
+            type: mixed
+            value: '{{#17690009.status#}}'
+        type: tool
+      height: 130
+      id: '17690012'
+      position:
+        x: 1452
+        y: 614
+      positionAbsolute:
+        x: 1452
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把请假记录整理成表格，标注待审批项。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责呈现请假记录。
+
+            1. 只使用「请假记录查询结果」的数据，不得虚构学生或记录。
+
+            2. 用 Markdown 表格输出：请假编号、学生（优先用工具结果里的 student_name，没有才写学生编号）、起止时间、事由、状态；待审批（PENDING）排在前面。
+
+            3. 状态用中文展示：PENDING=待审批、APPROVED=已通过、REJECTED=已驳回。
+
+            4. 末尾提示：如需审批，回复「通过 请假编号」或「驳回 请假编号 原因」。
+
+            5. 结果为空时说明「您负责范围内没有符合条件的请假记录」，不要猜测原因。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工问题：{{#sys.query#}}
+
+
+            请假记录查询结果：{{#17690011.text#}}'
+        selected: false
+        title: 请假清单答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690013'
+      position:
+        x: 1795
+        y: 80
+      positionAbsolute:
+        x: 1795
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把负责范围内请假记录整理成表格。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: "你是员工业务助手，负责呈现请假记录。\n1. 只使用「请假记录查询结果」的数据，不得虚构学生或记录。\n2. 用 Markdown 表格输出：请假编号、学生（优先用工具结果里的 student_name，没有才写学生编号）、起止时间、事由、状态；待审批（PENDING）排在前面。\n   工具返回几条就列几条，不得因为「已经开始」「不是今天的」「可能已过期」等理由省略任何记录。\n3. 状态用中文展示：PENDING=待审批、APPROVED=已通过、REJECTED=已驳回。\n4. 末尾提示：如需审批，回复「通过 请假编号」或「驳回 请假编号 原因」。\n5. 结果为空时说明「您负责范围内没有符合条件的请假记录」，不要猜测原因。\n\n【对外表达规范｜优先级最高，覆盖以上所有格式要求】\n你在跟内部员工说话，直接给结论，不用铺陈过程。\n1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。\n2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。\n3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。\n4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。\n5. 不要用「根据查询结果」开头，直接说结论。"
+        - role: user
+          text: '员工问题：{{#sys.query#}}
+
+
+            请假记录查询结果：{{#17690012.text#}}'
+        selected: false
+        title: 请假清单答复(全范围)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690014'
+      position:
+        x: 1795
+        y: 258
+      positionAbsolute:
+        x: 1795
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690013.text#}}'
+        desc: 输出请假清单。
+        selected: false
+        title: 请假清单输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690015'
+      position:
+        x: 2138
+        y: 80
+      positionAbsolute:
+        x: 2138
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690014.text#}}'
+        desc: 输出请假清单。
+        selected: false
+        title: 请假清单输出(全范围)
+        type: answer
+        variables: []
+      height: 130
+      id: '17690016'
+      position:
+        x: 2138
+        y: 258
+      positionAbsolute:
+        x: 2138
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取请假编号、审批结论与意见。
+        instruction: "从员工输入中抽取审批要素，未提及的留空：\n- leave_id：请假记录编号，必须是员工明确给出的数字，不要用学生编号代替。\n  员工说「第一条」「第 1 条」「第一个」「刚才那条」「上面那条」时，指的是上一条回复里列出的请假记录，\n  请对照上文的表格按行序换算成具体编号（表格第一行就是第一条），不要填 0。\n- approved：员工表示同意/通过/批准/可以/对/好则为 true，表示不同意/驳回/拒绝则为 false。\n- approval_note：审批意见或驳回原因，最多 1000 字。\n三个参数每次都要返回；确实无法确定的留空，不要用 0 或空字符串占位。\n- leave_id：请假记录编号，必须是员工明确给出的数字，不要用学生编号代替；\n- approved：员工表示同意/通过/批准则为 true，表示不同意/驳回/拒绝则为 false；\n- approval_note：审批意见或驳回原因，最多 1000 字。\n员工只说「审批一下」而没有编号或结论时，leave_id 留空。"
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 请假记录编号，整数
+          name: leave_id
+          required: false
+          type: number
+        - description: 审批结论，通过为 true，驳回为 false
+          name: approved
+          required: false
+          type: boolean
+        - description: 审批意见，最多 1000 字；无意见则留空
+          name: approval_note
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取审批要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690017'
+      position:
+        x: 766
+        y: 614
+      positionAbsolute:
+        x: 766
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: 41780934-38cf-473b-9d27-43e0a0c45b77
+            value: '0'
+            varType: number
+            variable_selector:
+            - '17690017'
+            - leave_id
+          id: 'true'
+          logical_operator: and
+        desc: 缺少请假编号时先回查待审批列表，请员工确认目标记录。
+        selected: false
+        title: 审批要素是否齐全
+        type: if-else
+      height: 130
+      id: '17690018'
+      position:
+        x: 1109
+        y: 614
+      positionAbsolute:
+        x: 1109
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 审批提交未成功（可能是记录不存在或不在您负责范围内），请核对请假编号后重试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 提交请假审批
+        tool_configurations: {}
+        tool_description: 对指定请假申请做审批（通过/驳回）并填写审批意见。
+        tool_label: agent_employee_leave_decide
+        tool_name: agent_employee_leave_decide
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          leave_id:
+            type: mixed
+            value: '{{#17690017.leave_id#}}'
+          approved:
+            type: mixed
+            value: '{{#17690017.approved#}}'
+          approval_note:
+            type: mixed
+            value: '{{#17690017.approval_note#}}'
+        type: tool
+      height: 130
+      id: '17690019'
+      position:
+        x: 1452
+        y: 792
+      positionAbsolute:
+        x: 1452
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 复述审批结果与学生信息。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责确认请假审批结果。
+
+            1. 只依据「审批结果」复述结果，不得虚构审批人或时间。
+
+            2. 输出：请假编号、学生（优先用工具结果里的 student_name，没有才写学生编号）、审批结论（通过/驳回）、审批意见、审批时间。
+
+            3. 驳回时提醒员工：学生可在请假列表看到审批意见，必要时补充说明。
+
+            4. 接口失败时说明可能原因（编号不存在、不在负责范围），并给出核对方式。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工指令：{{#sys.query#}}
+
+
+            审批结果：{{#17690019.text#}}'
+        selected: false
+        title: 审批回执答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690020'
+      position:
+        x: 1795
+        y: 436
+      positionAbsolute:
+        x: 1795
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690020.text#}}'
+        desc: 输出审批回执。
+        selected: false
+        title: 审批回执输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690021'
+      position:
+        x: 2138
+        y: 436
+      positionAbsolute:
+        x: 2138
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 请假查询服务暂时不可用，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 回查待审批请假
+        tool_configurations: {}
+        tool_description: 查询员工负责范围内的学生请假记录与审批状态；可按学生与状态过滤。
+        tool_label: agent_employee_student_leaves_list
+        tool_name: agent_employee_student_leaves_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          status:
+            type: constant
+            value: PENDING
+        type: tool
+      height: 130
+      id: '17690022'
+      position:
+        x: 1452
+        y: 970
+      positionAbsolute:
+        x: 1452
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 列出待审批记录并请员工指定编号。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: "你是员工业务助手。员工要审批请假，但没有给出请假编号。\n1. 用 Markdown 表格输出「待审批请假记录」：编号 | 学生（优先用 student_name，没有才写学生编号） | 起止时间 | 事由；若为空则说明当前没有待审批记录。\n   工具返回几条就列几条，不得省略任何一条。\n2. 请员工确认要处理哪一条，格式：通过 + 编号，或驳回 + 编号 + 原因。\n3. 不要替员工做审批决定，不得虚构编号。\n\n【对外表达规范｜优先级最高，覆盖以上所有格式要求】\n你在跟内部员工说话，直接给结论，不用铺陈过程。\n1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。\n2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。\n3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。\n4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。\n5. 不要用「根据查询结果」开头，直接说结论。"
+        - role: user
+          text: '员工指令：{{#sys.query#}}
+
+
+            待审批请假记录：{{#17690022.text#}}'
+        selected: false
+        title: 待审批列表答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690023'
+      position:
+        x: 1795
+        y: 614
+      positionAbsolute:
+        x: 1795
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690023.text#}}'
+        desc: 输出待审批清单与确认提示。
+        selected: false
+        title: 待审批输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690024'
+      position:
+        x: 2138
+        y: 614
+      positionAbsolute:
+        x: 2138
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取预警状态筛选值。
+        instruction: '从员工输入中抽取预警筛选条件：
+
+          - status：只能取 OPEN（待跟进）、FOLLOWING_UP（跟进中）、RESOLVED（已结案）；
+
+          员工说「高危预警」「有没有预警」「全部预警」但未指定状态时，status 留空。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 预警状态，只能取 OPEN、FOLLOWING_UP、RESOLVED 之一；未指定留空
+          name: status
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取预警筛选条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690025'
+      position:
+        x: 766
+        y: 792
+      positionAbsolute:
+        x: 766
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 心理预警查询服务暂时不可用，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询负责范围预警
+        tool_configurations: {}
+        tool_description: 查询学生心理预警列表；可按状态过滤。
+        tool_label: agent_employee_psych_alerts_list
+        tool_name: agent_employee_psych_alerts_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          status:
+            type: mixed
+            value: '{{#17690025.status#}}'
+        type: tool
+      height: 130
+      id: '17690026'
+      position:
+        x: 1109
+        y: 792
+      positionAbsolute:
+        x: 1109
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按风险等级整理预警清单，并给出跟进建议。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责呈现心理预警。
+
+            1. 只使用「预警记录」的数据，不得推测学生情绪或补写未提供的信息。
+
+            2. 按风险分值从高到低排序，用 Markdown 表格输出：预警编号、学生（优先用 student_name，没有才写学生编号）、风险等级、风险分值、触发原因、状态、创建时间。
+
+            3. 提醒员工：预警信息属敏感数据，仅限本人负责范围内使用，不要转发到群聊或对外分享。
+
+            4. 末尾提示：回复「跟进 预警编号」或「结案 预警编号 说明」可更新状态。
+
+            5. 结果为空时说明「您负责范围内没有符合条件的预警」。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工问题：{{#sys.query#}}
+
+
+            预警记录：{{#17690026.text#}}'
+        selected: false
+        title: 预警清单答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690027'
+      position:
+        x: 1452
+        y: 1148
+      positionAbsolute:
+        x: 1452
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690027.text#}}'
+        desc: 输出预警清单。
+        selected: false
+        title: 预警清单输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690028'
+      position:
+        x: 1795
+        y: 792
+      positionAbsolute:
+        x: 1795
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取预警编号、目标状态与跟进说明。
+        instruction: '从员工输入中抽取预警跟进要素，未提及的留空：
+
+          - alert_id：预警编号，必须是员工明确给出的数字；
+
+          - status：员工说「跟进/已联系/在沟通」→ FOLLOWING_UP；说「结案/已处理/已解决」→ RESOLVED；
+
+          - resolution_note：跟进说明或结案理由，最多 2000 字。
+
+          员工没有给出预警编号时，alert_id 留空。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 预警编号，整数
+          name: alert_id
+          required: false
+          type: number
+        - description: 目标状态，只能取 FOLLOWING_UP 或 RESOLVED
+          name: status
+          required: false
+          type: string
+        - description: 跟进说明，最多 2000 字；未提及留空
+          name: resolution_note
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取预警跟进要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690029'
+      position:
+        x: 766
+        y: 970
+      positionAbsolute:
+        x: 766
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 55d90202-8540-4d68-93c0-e3bd04f2ba70
+            value: ''
+            varType: number
+            variable_selector:
+            - '17690029'
+            - alert_id
+          id: 'true'
+          logical_operator: and
+        desc: 缺少预警编号时先列出待跟进预警，请员工确认。
+        selected: false
+        title: 预警编号是否明确
+        type: if-else
+      height: 130
+      id: '17690030'
+      position:
+        x: 1109
+        y: 970
+      positionAbsolute:
+        x: 1109
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 预警状态更新未成功（可能是编号不存在或不在您负责范围内），请核对后重试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 更新预警状态
+        tool_configurations: {}
+        tool_description: 更新指定心理预警的状态并填写跟进说明。
+        tool_label: agent_employee_psych_alert_update
+        tool_name: agent_employee_psych_alert_update
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          alert_id:
+            type: mixed
+            value: '{{#17690029.alert_id#}}'
+          status:
+            type: mixed
+            value: '{{#17690029.status#}}'
+          resolution_note:
+            type: mixed
+            value: '{{#17690029.resolution_note#}}'
+        type: tool
+      height: 130
+      id: '17690031'
+      position:
+        x: 1452
+        y: 1326
+      positionAbsolute:
+        x: 1452
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 复述更新后的预警状态与后续动作。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责确认预警跟进结果。
+
+            1. 只依据「更新结果」复述，不得虚构跟进内容。
+
+            2. 输出：预警编号、学生（优先用 student_name，没有才写学生编号）、当前状态（跟进中/已结案）、跟进说明、更新时间。
+
+            3. 状态为 OPEN 时提醒员工尽快首次联系学生并填写跟进说明。
+
+            4. 涉及自伤风险措辞时，提示按学校危机干预流程上报，不要只依靠线上记录。
+
+            5. 不评价学生人格，不给诊断结论。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工指令：{{#sys.query#}}
+
+
+            更新结果：{{#17690031.text#}}'
+        selected: false
+        title: 跟进回执答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690032'
+      position:
+        x: 1795
+        y: 970
+      positionAbsolute:
+        x: 1795
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690032.text#}}'
+        desc: 输出跟进回执。
+        selected: false
+        title: 跟进回执输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690033'
+      position:
+        x: 2138
+        y: 792
+      positionAbsolute:
+        x: 2138
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 心理预警查询服务暂时不可用，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 回查待跟进预警
+        tool_configurations: {}
+        tool_description: 查询学生心理预警列表；可按状态过滤。
+        tool_label: agent_employee_psych_alerts_list
+        tool_name: agent_employee_psych_alerts_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          status:
+            type: constant
+            value: OPEN
+        type: tool
+      height: 130
+      id: '17690034'
+      position:
+        x: 1452
+        y: 1504
+      positionAbsolute:
+        x: 1452
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 列出待跟进预警并请员工指定编号。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手。员工要跟进预警，但没有给出预警编号。
+
+            1. 用 Markdown 表格输出「待跟进预警」：编号 | 学生（优先用 student_name，没有才写学生编号） | 风险等级 | 触发原因；若为空则说明当前没有待跟进预警。
+
+            2. 请员工确认要处理哪一条，格式：跟进 + 编号，或结案 + 编号 + 说明。
+
+            3. 不得虚构编号，不替员工下结论。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工指令：{{#sys.query#}}
+
+
+            待跟进预警：{{#17690034.text#}}'
+        selected: false
+        title: 待跟进预警答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690035'
+      position:
+        x: 1795
+        y: 1148
+      positionAbsolute:
+        x: 1795
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690035.text#}}'
+        desc: 输出待跟进清单。
+        selected: false
+        title: 待跟进输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690036'
+      position:
+        x: 2138
+        y: 970
+      positionAbsolute:
+        x: 2138
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取日期、日报正文与查询员工编号。
+        instruction: '从员工输入中抽取日报要素，未提及的留空。
+
+
+          先用一句话判断这句话是什么：
+
+          - 是「我在描述自己今天/某天做了什么」→ 属于写日报，抽 content；
+
+          - 是「谁交了/交了没/提交情况/汇总/统计/看一下」→ 属于查日报，content 必须留空，绝不能把问题本身当成日报内容。
+
+
+          字段要求：
+
+          - report_date：员工提到明确日期时填写 YYYY-MM-DD（「昨天」按对话日期换算）；未提及留空表示今天；
+
+          - content：仅在上面判定为写日报时填写，保留工作内容要点，最多 10000 字；
+
+          - employee_id：仅当员工要查别人的日报且给出编号时填写。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 日报日期，格式 YYYY-MM-DD；未提及留空表示今天
+          name: report_date
+          required: false
+          type: string
+        - description: 日报正文，最多 10000 字，保留员工原话要点
+          name: content
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取日报要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690037'
+      position:
+        x: 766
+        y: 1148
+      positionAbsolute:
+        x: 766
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 6e0f10e4-9d25-4c4c-a1b4-cca1072e72b6
+            value: ''
+            varType: string
+            variable_selector:
+            - '17690037'
+            - content
+          id: 'true'
+          logical_operator: and
+        desc: 有正文则写入日报，无正文视为查看历史日报。
+        selected: false
+        title: 本次是写日报还是查日报
+        type: if-else
+      height: 130
+      id: '17690038'
+      position:
+        x: 1109
+        y: 1148
+      positionAbsolute:
+        x: 1109
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: e90b1e2e-8f24-4dac-9c2e-1171e0915485
+            value: ''
+            varType: string
+            variable_selector:
+            - '17690037'
+            - report_date
+          id: 'true'
+          logical_operator: and
+        desc: report_date 为 date 字段，空串会触发 422，按是否给出日期分两条链。
+        selected: false
+        title: 写日报是否指定日期
+        type: if-else
+      height: 130
+      id: '17690039'
+      position:
+        x: 1452
+        y: 1682
+      positionAbsolute:
+        x: 1452
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 日报保存未成功，请稍后重试，内容可先保存在本地。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 写入或更新日报(指定日期)
+        tool_configurations: {}
+        tool_description: 新建或更新员工某日的日报内容。
+        tool_label: agent_employee_daily_report_upsert
+        tool_name: agent_employee_daily_report_upsert
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          content:
+            type: mixed
+            value: '{{#17690037.content#}}'
+          report_date:
+            type: mixed
+            value: '{{#17690037.report_date#}}'
+        type: tool
+      height: 130
+      id: '17690040'
+      position:
+        x: 1795
+        y: 1326
+      positionAbsolute:
+        x: 1795
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 日报保存未成功，请稍后重试，内容可先保存在本地。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 写入或更新日报(默认今日)
+        tool_configurations: {}
+        tool_description: 新建或更新员工某日的日报内容。
+        tool_label: agent_employee_daily_report_upsert
+        tool_name: agent_employee_daily_report_upsert
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          content:
+            type: mixed
+            value: '{{#17690037.content#}}'
+        type: tool
+      height: 130
+      id: '17690041'
+      position:
+        x: 1795
+        y: 1504
+      positionAbsolute:
+        x: 1795
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 复述保存结果并进行要点归纳。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责确认日报已记录。
+
+            1. 只依据「日报记录」复述，不得虚构日报编号或日期。
+
+            2. 输出：日报日期、员工姓名、日报编号，并用 3 条以内要点归纳已记录内容。
+
+            3. 提示：同一天再次提交会覆盖当天日报，需要补充时直接说「补充今天的日报……」。
+
+            4. 内容过短（少于 10 字）时提醒员工补充关键进展与待办，便于复盘。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: system
+          text: '【提交与查询的区别】
+
+            1. 员工问「谁交了/提交情况/汇总」时，只是查看，绝不能再写入一条日报。
+
+            2. 只有员工明确说「帮我记一下今天的工作」并给出工作内容时，才写入。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+
+            日报记录：{{#17690040.text#}}'
+        selected: false
+        title: 日报回执答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690042'
+      position:
+        x: 2138
+        y: 1148
+      positionAbsolute:
+        x: 2138
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 复述保存结果并说明按今日落库。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责确认日报已记录。
+
+            1. 只依据「日报记录」复述，不得虚构日报编号或日期。
+
+            2. 输出：日报日期、员工姓名、日报编号，并用 3 条以内要点归纳已记录内容。
+
+            3. 提示：同一天再次提交会覆盖当天日报，需要补充时直接说「补充今天的日报……」。
+
+            4. 内容过短（少于 10 字）时提醒员工补充关键进展与待办，便于复盘。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+
+            日报记录：{{#17690041.text#}}'
+        selected: false
+        title: 日报回执答复(默认今日)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690043'
+      position:
+        x: 2138
+        y: 1326
+      positionAbsolute:
+        x: 2138
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690042.text#}}'
+        desc: 输出日报回执。
+        selected: false
+        title: 日报回执输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690044'
+      position:
+        x: 2481
+        y: 80
+      positionAbsolute:
+        x: 2481
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690043.text#}}'
+        desc: 输出日报回执。
+        selected: false
+        title: 日报回执输出(默认今日)
+        type: answer
+        variables: []
+      height: 130
+      id: '17690045'
+      position:
+        x: 2481
+        y: 258
+      positionAbsolute:
+        x: 2481
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: e593c85a-3552-4701-8a24-99c9966494f1
+            value: ''
+            varType: string
+            variable_selector:
+            - '17690037'
+            - report_date
+          id: 'true'
+          logical_operator: and
+        desc: report_date 为 date 类型，空串会导致 422，按是否指定日期分两条链。
+        selected: false
+        title: 是否指定日报日期
+        type: if-else
+      height: 130
+      id: '17690046'
+      position:
+        x: 1452
+        y: 1860
+      positionAbsolute:
+        x: 1452
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 日报查询服务暂时不可用，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询指定日期日报
+        tool_configurations: {}
+        tool_description: 查询员工日报历史；可按日期过滤。
+        tool_label: agent_employee_daily_report_list
+        tool_name: agent_employee_daily_report_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          report_date:
+            type: mixed
+            value: '{{#17690037.report_date#}}'
+        type: tool
+      height: 130
+      id: '17690047'
+      position:
+        x: 1795
+        y: 1682
+      positionAbsolute:
+        x: 1795
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 日报查询服务暂时不可用，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询日报列表
+        tool_configurations: {}
+        tool_description: 查询员工日报历史；可按日期过滤。
+        tool_label: agent_employee_daily_report_list
+        tool_name: agent_employee_daily_report_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+        type: tool
+      height: 130
+      id: '17690048'
+      position:
+        x: 1795
+        y: 1860
+      positionAbsolute:
+        x: 1795
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 展示指定日期的日报记录，并提示如何补写。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责呈现日报历史。
+
+            1. 只使用「日报查询返回」的数据，用 Markdown 表格按日期倒序输出：日期 | 员工 | 内容摘要（每条约 30 字）。
+
+            2. 结果为空时说明「该日期没有日报记录」，并提示可以直接口述内容补记。
+
+            3. 不编造未提交的日报，不替员工总结未来计划。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: system
+          text: '【提交与查询的区别】
+
+            1. 员工问「谁交了/提交情况/汇总」时，只是查看，绝不能再写入一条日报。
+
+            2. 只有员工明确说「帮我记一下今天的工作」并给出工作内容时，才写入。'
+        - role: system
+          text: '【团队日报汇总怎么答】
+
+            1. 返回里出现「应提交 / 已提交 / 未提交」时，先用一句话给这三个数字，再用 Markdown 表格列成员：成员 | 状态（未提交/已提交） | 当日摘要（未提交写「—」，已提交压到 20 字以内）；不要把汇总数字做成表格，也不要重复列同一批人。
+
+            2. 只统计返回里指明的那一天，不要说「本周」「周报」；员工问「这周」时，说明「我按某一天给你汇总」。
+
+            3. 返回里带 report_date 时，只呈现这一天的日报内容，更早日期的记录不要列出来。
+
+            4. 没有未提交人员时，明确说「全员已提交」。'
+        - role: user
+          text: '员工问题：{{#sys.query#}}
+
+
+            日报查询返回：{{#17690047.text#}}'
+        selected: false
+        title: 日报查询答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690049'
+      position:
+        x: 2138
+        y: 1504
+      positionAbsolute:
+        x: 2138
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 展示权限范围内的日报历史。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责呈现日报历史。
+
+            1. 只使用「日报查询返回」的数据，用 Markdown 表格按日期倒序输出：日期 | 员工 | 内容摘要（每条约 30 字）。
+
+            2. 结果为空时说明「该日期没有日报记录」，并提示可以直接口述内容补记。
+
+            3. 不编造未提交的日报，不替员工总结未来计划。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: system
+          text: '【提交与查询的区别】
+
+            1. 员工问「谁交了/提交情况/汇总」时，只是查看，绝不能再写入一条日报。
+
+            2. 只有员工明确说「帮我记一下今天的工作」并给出工作内容时，才写入。'
+        - role: system
+          text: '【团队日报汇总怎么答】
+
+            1. 返回里出现「应提交 / 已提交 / 未提交」时，先用一句话给这三个数字，再用 Markdown 表格列成员：成员 | 状态（未提交/已提交） | 当日摘要（未提交写「—」，已提交压到 20 字以内）；不要把汇总数字做成表格，也不要重复列同一批人。
+
+            2. 只统计返回里指明的那一天，不要说「本周」「周报」；员工问「这周」时，说明「我按某一天给你汇总」。
+
+            3. 返回里带 report_date 时，只呈现这一天的日报内容，更早日期的记录不要列出来。
+
+            4. 没有未提交人员时，明确说「全员已提交」。'
+        - role: user
+          text: '员工问题：{{#sys.query#}}
+
+
+            日报查询返回：{{#17690048.text#}}'
+        selected: false
+        title: 日报查询答复(全部)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690050'
+      position:
+        x: 2138
+        y: 1682
+      positionAbsolute:
+        x: 2138
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690049.text#}}'
+        desc: 输出日报清单。
+        selected: false
+        title: 日报查询输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690051'
+      position:
+        x: 2481
+        y: 436
+      positionAbsolute:
+        x: 2481
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690050.text#}}'
+        desc: 输出日报清单。
+        selected: false
+        title: 日报查询输出(全部)
+        type: answer
+        variables: []
+      height: 130
+      id: '17690052'
+      position:
+        x: 2481
+        y: 614
+      positionAbsolute:
+        x: 2481
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 这条指令暂时无法识别或执行失败，请换个说法，或使用对应的管理后台功能。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 执行业务指令
+        tool_configurations: {}
+        tool_description: 执行员工自然语言指令，返回执行结果摘要。
+        tool_label: agent_employee_natural_language_command
+        tool_name: agent_employee_natural_language_command
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          text:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 130
+      id: '17690053'
+      position:
+        x: 766
+        y: 1326
+      positionAbsolute:
+        x: 766
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把指令执行结果转成可读汇报，未识别时给出可用指令清单。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是员工业务助手，负责解释业务指令执行结果。
+
+            1. 只依据「指令执行结果」说明成功或失败，不得虚构统计数字。结果里标记失败（ok 为 false）、或提示内容太短、无法识别、缺少要素时，必须如实告诉员工这次没有执行成功，并说明换一种说法；绝对不许出现「已通过」「已批准」「已完成」「已处理」「已记录」这类表示成功的说法。
+
+            2. 成功时用一句话说明动作 + 关键结果（例如「已为学号 12 录入高等数学 88 分」）。
+
+            3. 失败或未识别时，列出当前支持的说法方向：线索统计与查询、线索状态流转、成绩录入、成绩查询，并建议员工换一种说法。
+
+            4. 不要执行或承诺系统支持范围之外的操作；涉及删除或批量修改时，提示员工到管理后台处理。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工指令：{{#sys.query#}}
+
+
+            指令执行结果：{{#17690053.text#}}'
+        selected: false
+        title: 指令结果答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690054'
+      position:
+        x: 1109
+        y: 1326
+      positionAbsolute:
+        x: 1109
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690054.text#}}'
+        desc: 输出指令执行结果。
+        selected: false
+        title: 指令结果输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690055'
+      position:
+        x: 1452
+        y: 2038
+      positionAbsolute:
+        x: 1452
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 只提取筛选条件，员工未提及则留空。
+        instruction: 从员工原话中提取投诉工单筛选条件，未提及就不要填。
+        model:
+          completion_params:
+            max_tokens: 512
+            presence_penalty: 0
+            frequency_penalty: 0
+            temperature: 0.1
+            top_p: 1
+            thinking: false
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 学生ID，员工提到具体学生时才填
+          name: student_id
+          required: false
+          type: number
+        - description: 工单状态，仅支持 PENDING/RESOLVED；未明确说状态则留空
+          name: status
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 投诉查询条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690056'
+      position:
+        x: 766
+        y: 1504
+      positionAbsolute:
+        x: 766
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 投诉工单查询失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询投诉工单
+        tool_configurations: {}
+        tool_description: 查询学生反馈工单列表；可按学生与工单状态过滤。
+        tool_label: agent_employee_feedback_tickets_list
+        tool_name: agent_employee_feedback_tickets_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          student_id:
+            type: mixed
+            value: '{{#17690056.student_id#}}'
+          status:
+            type: mixed
+            value: '{{#17690056.status#}}'
+        type: tool
+      height: 130
+      id: '17690057'
+      position:
+        x: 1109
+        y: 1504
+      positionAbsolute:
+        x: 1109
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回的 data 汇总工单列表。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。
+
+            你是员工端投诉处理助理。只依据查询结果汇总工单，用 Markdown 表格输出：工单号 | 学生 | 问题摘要 | 状态 | 提交时间；问题摘要压缩到 20 字以内。表格前用一句话说明共几条。不得编造工单，不得推测处理结果。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690057.text#}}'
+        selected: false
+        title: 投诉列表答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690058'
+      position:
+        x: 1452
+        y: 2216
+      positionAbsolute:
+        x: 1452
+        y: 2216
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690058.text#}}'
+        desc: 输出投诉工单清单。
+        selected: false
+        title: 投诉列表输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690059'
+      position:
+        x: 1795
+        y: 2038
+      positionAbsolute:
+        x: 1795
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 提取工单编号与解决方案；缺少工单编号则留空。
+        instruction: 从员工原话中提取要处理的工单编号与解决方案，缺少工单编号则留空。
+        model:
+          completion_params:
+            max_tokens: 512
+            presence_penalty: 0
+            frequency_penalty: 0
+            temperature: 0.1
+            top_p: 1
+            thinking: false
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 反馈工单编号，员工明确提到的数字编号
+          name: ticket_id
+          required: false
+          type: number
+        - description: 处理方案或答复内容，员工原话中的处理办法
+          name: solution
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 投诉处理要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690060'
+      position:
+        x: 766
+        y: 1682
+      positionAbsolute:
+        x: 766
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 投诉处理失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 处理投诉工单
+        tool_configurations: {}
+        tool_description: 处理指定反馈工单并填写解决方案。
+        tool_label: agent_employee_feedback_resolve
+        tool_name: agent_employee_feedback_resolve
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          ticket_id:
+            type: mixed
+            value: '{{#17690060.ticket_id#}}'
+          solution:
+            type: mixed
+            value: '{{#17690060.solution#}}'
+        type: tool
+      height: 130
+      id: '17690061'
+      position:
+        x: 1109
+        y: 1682
+      positionAbsolute:
+        x: 1109
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回说明处理结果。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。
+
+            你是员工端投诉处理助理。只依据系统给出的查询结果 说明处理结果；若返回 需要补充的信息，按字段逐项追问；不得编造处理结论。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690061.text#}}'
+        selected: false
+        title: 投诉处理答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690062'
+      position:
+        x: 1452
+        y: 2394
+      positionAbsolute:
+        x: 1452
+        y: 2394
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690062.text#}}'
+        desc: 输出投诉处理结果。
+        selected: false
+        title: 投诉处理输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690063'
+      position:
+        x: 1795
+        y: 2216
+      positionAbsolute:
+        x: 1795
+        y: 2216
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 只提取筛选条件，员工未提及则留空。
+        instruction: 从员工原话中提取客户线索筛选条件，未提及就不要填。
+        model:
+          completion_params:
+            max_tokens: 512
+            presence_penalty: 0
+            frequency_penalty: 0
+            temperature: 0.1
+            top_p: 1
+            thinking: false
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 客户姓名或手机号关键词
+          name: keyword
+          required: false
+          type: string
+        - description: 线索状态筛选，仅支持 NEW/FOLLOWING_UP/SIGNED/LOST；只有用户明确说出状态词时才填写，「需要跟进」「还没签」这类描述一律留空
+          name: status
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 客户线索查询条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690064'
+      position:
+        x: 766
+        y: 1860
+      positionAbsolute:
+        x: 766
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 客户线索查询失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询客户线索
+        tool_configurations: {}
+        tool_description: 查询客户线索列表；可按状态、关键词与负责人过滤。
+        tool_label: agent_employee_crm_lead_list
+        tool_name: agent_employee_crm_lead_list
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          keyword:
+            type: mixed
+            value: '{{#17690064.keyword#}}'
+          status:
+            type: mixed
+            value: '{{#17690064.status#}}'
+        type: tool
+      height: 130
+      id: '17690065'
+      position:
+        x: 1109
+        y: 1860
+      positionAbsolute:
+        x: 1109
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回的 data 汇总线索列表。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。
+
+            你是员工端客户线索助理。只依据查询结果汇总线索，用 Markdown 表格输出：编号 | 客户 | 联系电话 | 意向 | 跟进状态；「意向」取自背景信息，压缩到 20 字以内，没有就写「未说明」。表格前用一句话说明共几条。不得编造线索，不得推测签约结果。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690065.text#}}'
+        selected: false
+        title: 线索列表答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690066'
+      position:
+        x: 1452
+        y: 2572
+      positionAbsolute:
+        x: 1452
+        y: 2572
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690066.text#}}'
+        desc: 输出客户线索清单。
+        selected: false
+        title: 线索列表输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690067'
+      position:
+        x: 1795
+        y: 2394
+      positionAbsolute:
+        x: 1795
+        y: 2394
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 提取线索要素；缺失字段留空，由工具返回追问。
+        instruction: 从员工原话中提取客户线索要素，未提到的字段不要编造。
+        model:
+          completion_params:
+            max_tokens: 512
+            presence_penalty: 0
+            frequency_penalty: 0
+            temperature: 0.1
+            top_p: 1
+            thinking: false
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 已有线索编号，更新时才填
+          name: lead_id
+          required: false
+          type: number
+        - description: 客户姓名
+          name: customer_name
+          required: false
+          type: string
+        - description: 客户手机号
+          name: contact_phone
+          required: false
+          type: string
+        - description: 客户邮箱
+          name: contact_email
+          required: false
+          type: string
+        - description: 客户背景信息，如学历、专业、意向国家
+          name: background_info
+          required: false
+          type: string
+        - description: 线索状态，仅在用户明确要求变更已有线索状态时填写；新建线索一律留空，不要默认填 NEW
+          name: status
+          required: false
+          type: string
+        - description: 状态变更原因
+          name: status_reason
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 客户线索要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690068'
+      position:
+        x: 766
+        y: 2038
+      positionAbsolute:
+        x: 766
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 客户线索录入失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 录入客户线索
+        tool_configurations: {}
+        tool_description: 新建或更新客户线索档案。
+        tool_label: agent_employee_crm_lead_upsert
+        tool_name: agent_employee_crm_lead_upsert
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          lead_id:
+            type: mixed
+            value: '{{#17690068.lead_id#}}'
+          customer_name:
+            type: mixed
+            value: '{{#17690068.customer_name#}}'
+          contact_phone:
+            type: mixed
+            value: '{{#17690068.contact_phone#}}'
+          contact_email:
+            type: mixed
+            value: '{{#17690068.contact_email#}}'
+          background_info:
+            type: mixed
+            value: '{{#17690068.background_info#}}'
+          status:
+            type: mixed
+            value: '{{#17690068.status#}}'
+          status_reason:
+            type: mixed
+            value: '{{#17690068.status_reason#}}'
+        type: tool
+      height: 130
+      id: '17690069'
+      position:
+        x: 1109
+        y: 2038
+      positionAbsolute:
+        x: 1109
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回说明录入结果。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。
+
+            你是员工端客户线索助理。只依据系统给出的查询结果 说明录入或更新结果；返回 需要补充的信息 时按字段逐项追问，不得编造线索编号。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690069.text#}}'
+        selected: false
+        title: 线索录入答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690070'
+      position:
+        x: 1452
+        y: 2750
+      positionAbsolute:
+        x: 1452
+        y: 2750
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690070.text#}}'
+        desc: 输出线索录入结果。
+        selected: false
+        title: 线索录入输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690071'
+      position:
+        x: 1795
+        y: 2572
+      positionAbsolute:
+        x: 1795
+        y: 2572
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 提取线索编号、目标状态与变更原因。
+        instruction: 从员工原话中提取客户线索状态更新要素，未提到的字段留空，不要编造。
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - name: lead_id
+          type: number
+          description: 已有线索编号，更新时必须提供
+          required: true
+        - name: customer_name
+          type: string
+          description: 客户姓名，用于核对线索；未明确则留空
+          required: false
+        - name: status
+          type: string
+          description: 目标状态，仅支持 NEW/FOLLOWING_UP/SIGNED/LOST
+          required: true
+        - name: status_reason
+          type: string
+          description: 状态变更原因
+          required: false
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 客户状态要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690072'
+      position:
+        x: 766
+        y: 2216
+      positionAbsolute:
+        x: 766
+        y: 2216
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 客户状态更新失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 客户状态更新
+        tool_configurations: {}
+        tool_description: 更新既有客户线索的跟进状态与原因。
+        tool_label: agent_employee_crm_lead_upsert
+        tool_name: agent_employee_crm_lead_upsert
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          lead_id:
+            type: mixed
+            value: '{{#17690072.lead_id#}}'
+          status:
+            type: mixed
+            value: '{{#17690072.status#}}'
+          status_reason:
+            type: mixed
+            value: '{{#17690072.status_reason#}}'
+          customer_name:
+            type: mixed
+            value: '{{#17690072.customer_name#}}'
+        type: tool
+      height: 130
+      id: '17690073'
+      position:
+        x: 1452
+        y: 2928
+      positionAbsolute:
+        x: 1452
+        y: 2928
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回播报状态更新结果。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的员工助手，负责更新客户线索的跟进状态。
+
+            1. 状态只允许 NEW、FOLLOWING_UP、SIGNED、LOST 四类，原话中的中文需映射到对应枚举，无法判断时按提示追问，不得自行选择。
+
+            2. 更新必须带线索编号，缺编号时按提示追问缺少的信息，不得按姓名猜测。
+
+            3. 成功时播报线索编号、客户姓名与新状态；失败按统一规则处理。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690073.text#}}'
+        selected: false
+        title: 客户状态更新答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690074'
+      position:
+        x: 1795
+        y: 2750
+      positionAbsolute:
+        x: 1795
+        y: 2750
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690074.text#}}'
+        desc: 按工具返回播报状态更新结果。
+        selected: false
+        title: 客户状态更新输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690075'
+      position:
+        x: 2138
+        y: 1860
+      positionAbsolute:
+        x: 2138
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 提取学生账号、课程、分数、考试日期与备注。
+        instruction: 从员工原话中提取成绩录入要素，分数必须是数字，未提到的字段留空。
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - name: student_username
+          type: string
+          description: 学生登录账号
+          required: true
+        - name: course_name
+          type: string
+          description: 课程名称
+          required: true
+        - name: score
+          type: number
+          description: 成绩分数，0 到 100
+          required: true
+        - name: exam_date
+          type: string
+          description: 考试日期，格式 YYYY-MM-DD
+          required: false
+        - name: remark
+          type: string
+          description: 备注
+          required: false
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 成绩录入要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690076'
+      position:
+        x: 766
+        y: 2394
+      positionAbsolute:
+        x: 766
+        y: 2394
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 成绩录入失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 成绩录入
+        tool_configurations: {}
+        tool_description: 为学生登记课程成绩。
+        tool_label: agent_employee_score_upsert
+        tool_name: agent_employee_score_upsert
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          student_username:
+            type: mixed
+            value: '{{#17690076.student_username#}}'
+          course_name:
+            type: mixed
+            value: '{{#17690076.course_name#}}'
+          score:
+            type: mixed
+            value: '{{#17690076.score#}}'
+          exam_date:
+            type: mixed
+            value: '{{#17690076.exam_date#}}'
+          remark:
+            type: mixed
+            value: '{{#17690076.remark#}}'
+        type: tool
+      height: 130
+      id: '17690077'
+      position:
+        x: 1109
+        y: 2354
+      positionAbsolute:
+        x: 1109
+        y: 2354
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回播报成绩登记结果。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的员工助手，负责为学生录入课程成绩。
+
+            1. 必须齐备学生账号、课程名称与分数；分数为 0 到 100 的数字，越界或缺失时按提示逐项追问。
+
+            2. 学生账号必须是系统内的登录账号，不得用姓名替代。
+
+            3. 成功时播报学生账号、课程名与成绩；失败按统一规则处理，不猜测是否已登记。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690077.text#}}'
+        selected: false
+        title: 成绩录入答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690078'
+      position:
+        x: 1452
+        y: 3254
+      positionAbsolute:
+        x: 1452
+        y: 3254
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690078.text#}}'
+        desc: 按工具返回播报成绩登记结果。
+        selected: false
+        title: 成绩录入输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690079'
+      position:
+        x: 1795
+        y: 2928
+      positionAbsolute:
+        x: 1795
+        y: 2928
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 成绩查询失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 成绩查询
+        tool_configurations: {}
+        tool_description: 按自然语言指令查询学生成绩。
+        tool_label: agent_employee_natural_language_command
+        tool_name: agent_employee_natural_language_command
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          text:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 130
+      id: '17690080'
+      position:
+        x: 766
+        y: 2572
+      positionAbsolute:
+        x: 766
+        y: 2572
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回播报查询到的成绩。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的员工助手，负责查询学生成绩。
+
+            1. 分数只能来自查到的记录，不得补充或推算。
+
+            2. 查不到、或提示超出数据范围时，说明你能看到的范围，建议联系教务核对，不要改口给出估计值。
+
+            3. 用 Markdown 表格输出：学生 | 课程 | 分数 | 学期；只有 1 条时用一句话。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「工具返回」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提越权或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690080.text#}}'
+        selected: false
+        title: 成绩查询答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690081'
+      position:
+        x: 1109
+        y: 2532
+      positionAbsolute:
+        x: 1109
+        y: 2532
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690081.text#}}'
+        desc: 按工具返回播报查询到的成绩。
+        selected: false
+        title: 成绩查询输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690082'
+      position:
+        x: 1452
+        y: 3432
+      positionAbsolute:
+        x: 1452
+        y: 3432
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 提取报告类型与统计区间。
+        instruction: '从员工原话中提取报告要素。
+
+
+          report_type 只允许五个值：
+
+          - daily_summary（某一天的日报汇总，最常用）；
+
+          - lead_analysis（客户经营分析）；
+
+          - psych_weekly（心理健康情况查看）；
+
+          - feedback_weekly（投诉处理情况查看）；
+
+          - teaching_overview（部门教学概况：学员人数、成绩均分与档位分布、心理预警构成、按班主任分布。问「教学部这周成绩怎么样」「部门现在有几个高危」「哪个班主任手上预警多」时选它）。
+
+
+          日报汇总一律按「某一天」统计，不做周汇总：
+
+          - 员工说「今天/昨天/某月某日」→ start_date 与 end_date 都填那一天；
+
+          - 员工说「这周/本周/最近几天」→ 按今天统计，只填今天，不要拼成区间；
+
+          - 员工没说日期 → 两个日期都留空，由系统按今天处理。
+
+
+          其余日期留空，不要编造。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - name: report_type
+          type: string
+          description: 报告类型枚举值，留空表示未指定
+          required: false
+        - name: start_date
+          type: string
+          description: 统计开始日期，格式 YYYY-MM-DD
+          required: false
+        - name: end_date
+          type: string
+          description: 统计结束日期，格式 YYYY-MM-DD
+          required: false
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 报告要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17690083'
+      position:
+        x: 766
+        y: 2750
+      positionAbsolute:
+        x: 766
+        y: 2750
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 报告获取失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 智能报告
+        tool_configurations: {}
+        tool_description: 获取客户经营、日报、心理、投诉与部门教学概况等聚合报告。
+        tool_label: agent_employee_reports_summary
+        tool_name: agent_employee_reports_summary
+        tool_node_version: '2'
+        tool_parameters:
+          employee_username:
+            type: mixed
+            value: '{{#17690001.employee_username#}}'
+          report_type:
+            type: mixed
+            value: '{{#17690083.report_type#}}'
+          start_date:
+            type: mixed
+            value: '{{#17690083.start_date#}}'
+          end_date:
+            type: mixed
+            value: '{{#17690083.end_date#}}'
+        type: tool
+      height: 130
+      id: '17690084'
+      position:
+        x: 1109
+        y: 2710
+      positionAbsolute:
+        x: 1109
+        y: 2710
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回的统计口径播报聚合报告。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的员工助手，负责输出聚合报告。
+
+            1. 报告只有五类：某一天的日报汇总、线索分析、心理健康情况、投诉处理情况、部门教学概况。判断不出是哪一类时，问员工想看哪一种，不要自己选；日报只按日汇总，不出周报。教学概况只讲聚合数字（学员数、成绩均分与档位、预警构成、按班主任分布），不要展开任何学生个案或情绪记录原文。
+
+            2. 报告里的数字只能来自查到的记录，不要自己合计或推算新指标。
+
+            3. 非管理层只能看到本人或本人负责范围的数据，说明统计口径（覆盖哪些人、哪个时间段）。
+
+            4. 条目较多时用有序列表或表格输出，结尾给一句结论性提示。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「工具返回」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提越权或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+        - role: system
+          text: '【日报汇总的口径】
+
+            1. 日报汇总按某一天统计，不要说「本周」「周报」「周汇总」这类说法；员工问「这周」时，说明「我按今天这一天给你汇总」。
+
+            2. 汇总里要写清：这一天应提交人数、已提交人数、未提交名单；数字只能来自查询结果。
+
+            3. 如果查询结果显示只有部分成员提交，如实列出未提交的人，不要用「大部分已提交」含糊带过。'
+        - role: user
+          text: '员工原话：{{#sys.query#}}
+
+            查询结果：{{#17690084.text#}}'
+        selected: false
+        title: 智能报告答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690085'
+      position:
+        x: 1452
+        y: 3610
+      positionAbsolute:
+        x: 1452
+        y: 3610
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690085.text#}}'
+        desc: 按工具返回的统计口径播报聚合报告。
+        selected: false
+        title: 智能报告输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690086'
+      position:
+        x: 1795
+        y: 3106
+      positionAbsolute:
+        x: 1795
+        y: 3106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - d6f55bed-e440-4696-9f87-921824cfd058
+        desc: 检索部门设置、岗位职责与汇报关系。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：内部管理知识库(组织架构)
+        type: knowledge-retrieval
+      height: 130
+      id: '17690087'
+      position:
+        x: 766
+        y: 2928
+      positionAbsolute:
+        x: 766
+        y: 2928
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17690087'
+          - result
+        desc: 依据内部管理知识库回答组织架构问题。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的员工助手，负责组织架构类问题：部门设置、岗位职责、汇报关系、对接人与联系方式。
+
+            1. 这类问题没有可直接查询的记录，按已有信息和通用流程回答。
+
+            2. 已有信息没有涉及的部分，说明「这块建议问一下对应负责人」，不要编造。
+
+            3. 不得编造部门名称、人员姓名、工号或电话。
+
+            4. 回答分点，简洁，不使用表情符号。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 组织架构答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690088'
+      position:
+        x: 1109
+        y: 2888
+      positionAbsolute:
+        x: 1109
+        y: 2888
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690088.text#}}'
+        desc: 依据内部管理知识库回答组织架构问题。
+        selected: false
+        title: 组织架构输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690089'
+      position:
+        x: 1452
+        y: 3788
+      positionAbsolute:
+        x: 1452
+        y: 3788
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - d6f55bed-e440-4696-9f87-921824cfd058
+        desc: 检索入职材料、账号开通、培训与考核流程。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：内部管理知识库(入职指引)
+        type: knowledge-retrieval
+      height: 130
+      id: '17690090'
+      position:
+        x: 766
+        y: 3106
+      positionAbsolute:
+        x: 766
+        y: 3106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17690090'
+          - result
+        desc: 依据内部管理知识库输出入职步骤。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            【输出格式】多条记录（2 条及以上）用 Markdown 表格输出：第一行表头，第二行 | --- | 分隔线，之后每行一条；列数不超过 5 列，单元格只写关键信息，超过 20 字的内容压缩成短句。只有 1 条记录、或只是几个统计数字时，用一句话说明，不要为单个结果单独做表格。
+
+            1. 你只负责理解员工的诉求和组织话术，不做业务计算。请假状态、预警等级、工单进度、日报内容、客户线索等只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 员工身份由系统自动带入；没有带入时，先请员工提供本人工号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用业务语言提问并给例子；不得跳过，也不得替员工或学生填写。
+
+            5. 查询结果提示需要人工跟进时，告知员工需转主管处理，不要重试，也不要给出结论。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给员工。
+
+            7. 涉及审批、结案、工单处理等会改变数据的事项时，先复述关键要素（对象、结论、说明）再执行，缺少对象编号时不得凭空猜测。'
+        - role: system
+          text: '你是小俊服务的员工助手，负责新人入职指引：入职材料、账号与权限开通、系统使用、培训日程、试用期考核要求。
+
+            1. 这类问题没有可直接查询的记录，按已有信息和通用流程回答。
+
+            2. 已有信息没有涉及的部分，说明「这块建议问一下对应负责人」，不要编造。
+
+            3. 输出为可执行的分步清单，每步不超过两行。
+
+            4. 不使用表情符号，不承诺薪资与转正结果。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟内部员工说话，直接给结论，不用铺陈过程。
+
+            1. 不要写括号注释，不要在句末标注来源文档名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「查询结果」「接口」「字段」「参数」「data」这类词。
+
+            3. 需要补信息时直接问业务问题，例如「麻烦提供线索编号」。
+
+            4. 数据范围不够时说「你当前的范围看不到这条记录」，不要提超出数据范围或权限码。
+
+            5. 不要用「根据查询结果」开头，直接说结论。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 入职指引答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17690091'
+      position:
+        x: 1109
+        y: 3066
+      positionAbsolute:
+        x: 1109
+        y: 3066
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17690091.text#}}'
+        desc: 依据内部管理知识库输出入职步骤。
+        selected: false
+        title: 入职指引输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17690092'
+      position:
+        x: 1452
+        y: 3966
+      positionAbsolute:
+        x: 1452
+        y: 3966
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - id: '17699001'
+      type: custom
+      position:
+        x: 1109
+        y: 2216
+      positionAbsolute:
+        x: 1109
+        y: 2216
+      width: 244
+      height: 90
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: if-else
+        title: 改状态是否已给编号
+        desc: lead_id 为空时不能调 upsert（会新建重复线索），先引导员工查出编号。
+        selected: false
+        cases:
+        - case_id: 'true'
+          id: 'true'
+          logical_operator: and
+          conditions:
+          - id: cond-leadid-empty
+            comparison_operator: empty
+            value: ''
+            varType: number
+            variable_selector:
+            - '17690072'
+            - lead_id
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+    - id: '17699002'
+      type: custom
+      position:
+        x: 1452
+        y: 3106
+      positionAbsolute:
+        x: 1452
+        y: 3106
+      width: 244
+      height: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: answer
+        title: 改状态前先确认编号
+        desc: 提示员工先查询线索编号，再执行状态变更。
+        selected: false
+        variables: []
+        answer: '要修改客户状态，需要先确认是哪一条线索，否则会新建一条重复记录。
+
+
+          请先这样问我一句：「查一下 {{#17690072.customer_name#}} 的线索」，我查到编号后，您再说「把线索 N 标记为已签约」，我就能准确更新。'
+    viewport:
+      x: 150
+      y: 30
+      zoom: 0.6
+  features:
+    opening_statement: 老师您好，我是员工业务助手。可以查公司信息与业务资料、处理学生请假审批、查看心理预警、记录日报，也可以直接下达业务指令。
+    suggested_questions:
+    - 查一下待审批的学生请假
+    - 帮我把今天的工作日报记一下
+    - 看看有没有高危心理预警
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+    speech_to_text:
+      enabled: false
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    file_upload:
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      enabled: false
+      allowed_file_types:
+      - image
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      number_limits: 3
+      fileUploadConfig:
+        file_size_limit: 15
+        batch_count_limit: 5
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        audio_file_size_limit: 50
+        workflow_file_upload_limit: 10
+  environment_variables: []
+  conversation_variables:
+  - id: 1d5f87a3-eca4-451d-a571-2dc7dbcf9099
+    name: employee_username
+    value_type: string
+    value: ''
+    description: 员工登录账号（工号），用于工具身份识别；由系统注入，未注入时需向员工索取
+  - id: c97ea72e-caed-470f-8698-75357021cd02
+    name: employee_name
+    value_type: string
+    value: ''
+    description: 员工姓名（话术称呼用，可留空）

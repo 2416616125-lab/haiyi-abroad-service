@@ -1,0 +1,3143 @@
+app:
+  description: 学生侧管家：请假申请、成绩查询、反馈、树洞倾诉与情绪预警。
+  icon: 🌱
+  icon_background: '#DCFCE7'
+  mode: advanced-chat
+  name: 小俊服务学生助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier:
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.26@bdf47cb41e9062bba00d26625d2a795c1874011d8ce64bff738c44b5a31787ea
+    version:
+kind: app
+version: 0.5.0
+workflow:
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 17680001-source-17680002
+      source: '17680001'
+      sourceHandle: source
+      target: '17680002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17680002-leave-17680003
+      source: '17680002'
+      sourceHandle: leave
+      target: '17680003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17680003-source-17680004
+      source: '17680003'
+      sourceHandle: source
+      target: '17680004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 17680004-true-17680005
+      source: '17680004'
+      sourceHandle: 'true'
+      target: '17680005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17680005-true-17680006
+      source: '17680005'
+      sourceHandle: 'true'
+      target: '17680006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17680005-false-17680007
+      source: '17680005'
+      sourceHandle: 'false'
+      target: '17680007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680006-source-17680008
+      source: '17680006'
+      sourceHandle: source
+      target: '17680008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680007-source-17680009
+      source: '17680007'
+      sourceHandle: source
+      target: '17680009'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680008-source-17680010
+      source: '17680008'
+      sourceHandle: source
+      target: '17680010'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680009-source-17680011
+      source: '17680009'
+      sourceHandle: source
+      target: '17680011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 17680004-false-17680012
+      source: '17680004'
+      sourceHandle: 'false'
+      target: '17680012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17680002-score-17680013
+      source: '17680002'
+      sourceHandle: score
+      target: '17680013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17680013-source-17680014
+      source: '17680013'
+      sourceHandle: source
+      target: '17680014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680014-source-17680015
+      source: '17680014'
+      sourceHandle: source
+      target: '17680015'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680015-source-17680016
+      source: '17680015'
+      sourceHandle: source
+      target: '17680016'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17680002-feedback-17680017
+      source: '17680002'
+      sourceHandle: feedback
+      target: '17680017'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 17680017-source-17680018
+      source: '17680017'
+      sourceHandle: source
+      target: '17680018'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17680018-true-17680019
+      source: '17680018'
+      sourceHandle: 'true'
+      target: '17680019'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680019-source-17680020
+      source: '17680019'
+      sourceHandle: source
+      target: '17680020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680020-source-17680021
+      source: '17680020'
+      sourceHandle: source
+      target: '17680021'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 17680018-false-17680022
+      source: '17680018'
+      sourceHandle: 'false'
+      target: '17680022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: tool
+      id: 17680002-wellbeing-17680023
+      source: '17680002'
+      sourceHandle: wellbeing
+      target: '17680023'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680023-source-17680024
+      source: '17680023'
+      sourceHandle: source
+      target: '17680024'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680024-source-17680025
+      source: '17680024'
+      sourceHandle: source
+      target: '17680025'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17680002-other-17680026
+      source: '17680002'
+      sourceHandle: other
+      target: '17680026'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17680026-source-17680027
+      source: '17680026'
+      sourceHandle: source
+      target: '17680027'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680027-source-17680028
+      source: '17680027'
+      sourceHandle: source
+      target: '17680028'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17680002-leave_query-17680029
+      source: '17680002'
+      sourceHandle: leave_query
+      target: '17680029'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 17680002-feedback_query-17680033
+      source: '17680002'
+      sourceHandle: feedback_query
+      target: '17680033'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: tool
+      id: 17680002-wellbeing_profile-17680037
+      source: '17680002'
+      sourceHandle: wellbeing_profile
+      target: '17680037'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17680029-source-17680030
+      source: '17680029'
+      sourceHandle: source
+      target: '17680030'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680030-source-17680031
+      source: '17680030'
+      sourceHandle: source
+      target: '17680031'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680031-source-17680032
+      source: '17680031'
+      sourceHandle: source
+      target: '17680032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 17680033-source-17680034
+      source: '17680033'
+      sourceHandle: source
+      target: '17680034'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680034-source-17680035
+      source: '17680034'
+      sourceHandle: source
+      target: '17680035'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680035-source-17680036
+      source: '17680035'
+      sourceHandle: source
+      target: '17680036'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17680037-source-17680038
+      source: '17680037'
+      sourceHandle: source
+      target: '17680038'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680038-source-17680039
+      source: '17680038'
+      sourceHandle: source
+      target: '17680039'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: tool
+      id: 17680002-academic_exam-17680040
+      source: '17680002'
+      sourceHandle: academic_exam
+      target: '17680040'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17680040-source-17680041
+      source: '17680040'
+      sourceHandle: source
+      target: '17680041'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680041-source-17680042
+      source: '17680041'
+      sourceHandle: source
+      target: '17680042'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 17680002-progress-17680044
+      source: '17680002'
+      sourceHandle: progress
+      target: '17680044'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680044-source-17680045
+      source: '17680044'
+      sourceHandle: source
+      target: '17680045'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 17680002-life_support-17680047
+      source: '17680002'
+      sourceHandle: life_support
+      target: '17680047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680047-source-17680048
+      source: '17680047'
+      sourceHandle: source
+      target: '17680048'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 17680002-upsell-17680049
+      source: '17680002'
+      sourceHandle: upsell
+      target: '17680049'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17680049-source-17680050
+      source: '17680049'
+      sourceHandle: source
+      target: '17680050'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17680050-source-17680051
+      source: '17680050'
+      sourceHandle: source
+      target: '17680051'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 高级对话入口，每轮由系统变量 sys.query 承载用户输入
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - variable: student_username
+          label: 学生登录账号（学号）
+          type: text-input
+          required: false
+          max_length: 64
+          options: []
+      height: 130
+      id: '17680001'
+      position:
+        x: 80
+        y: 80
+      positionAbsolute:
+        x: 80
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: leave
+          name: 请假申请
+        - id: score
+          name: 成绩查询
+        - id: feedback
+          name: 反馈
+        - id: wellbeing
+          name: 树洞倾诉
+        - id: leave_query
+          name: 请假查询
+        - id: feedback_query
+          name: 反馈进度查询
+        - id: wellbeing_profile
+          name: 心理画像查询
+        - id: other
+          name: 其他问题
+        - id: academic_exam
+          name: 学业考务
+        - id: progress
+          name: 进度追踪
+        - id: life_support
+          name: 生活支持
+        - id: upsell
+          name: 增值转化
+        classes:
+        - id: leave
+          name: 请假申请
+          description: 想请假、要提交请假，说明请假时间和事由。
+        - id: score
+          name: 成绩查询
+          description: 查自己的成绩、分数、单科成绩。
+        - id: feedback
+          name: 反馈
+          description: 要投诉、提意见、反馈问题，需要新建一条反馈。
+        - id: wellbeing
+          name: 树洞倾诉
+          description: 情绪表达、压力、孤独、想找人说说，需要有人听。
+        - id: leave_query
+          name: 请假查询
+          description: 查自己已提交的请假记录和审批状态。
+        - id: feedback_query
+          name: 反馈进度查询
+          description: 查已提交反馈的处理进度和答复。
+        - id: wellbeing_profile
+          name: 心理画像查询
+          description: 查自己的情绪评估结果或心理画像报告。
+        - id: other
+          name: 其他问题
+          description: 不属于以上任何一类。
+        - id: academic_exam
+          name: 学业考务
+          description: 考试安排、语言考试报名截止、材料提交截止、补考缓考规则、成绩查询方式。
+        - id: progress
+          name: 进度追踪
+          description: 文书、院校申请、签证办理、材料递交的进度。
+        - id: life_support
+          name: 生活支持
+          description: 住宿、饮食、交通、就医、安全、当地生活习惯。
+        - id: upsell
+          name: 增值转化
+          description: 问付费服务、背景提升、语言培训、加申院校等增值项目。
+        desc: 按客户需求表分流到 12 条业务链。
+        instruction: '把学生本轮输入归入下面 12 类之一，只输出一个类别。
+
+          1. leave：要请假，说明事由或时间。
+
+          2. leave_query：查询自己的请假记录与审批状态。
+
+          3. score：查询本人课程成绩。
+
+          4. feedback：提交投诉、建议或售后问题。
+
+          5. feedback_query：查询自己提交的反馈处理进度。
+
+          6. wellbeing：倾诉情绪压力、焦虑、失眠等心理困扰。
+
+          7. wellbeing_profile：查看自己的心理画像与关怀记录。
+
+          8. other：其余无法归入上述类别的咨询。
+
+          9. academic_exam：询问考试安排、语言考试报名与截止时间、材料提交 DDL、补考缓考规则。
+
+          10. progress：询问文书、申请、签证等办理进度或所处阶段。
+
+          11. life_support：询问住宿、保险、银行卡、电话卡、行前准备、落地接机等生活事项。
+
+          12. upsell：询问语言班、背景提升、面试辅导、加申院校、文书润色等增值服务。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 学生意图分类
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 130
+      id: '17680002'
+      position:
+        x: 423
+        y: 80
+      positionAbsolute:
+        x: 423
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取请假事由与起止时间，时间未明确时留空交由后端兜底解析。
+        instruction: '从学生本轮输入中抽取请假要素，未提及的字段留空，不要编造：
+
+          - reason：请假事由，必须保留学生原话里的时间短语和原因（例如「下周一和周二两天，感冒发烧」「11 月 24 日到 25 日去医院复查」），不要只留原因、也不要把日期删掉；
+
+          - start_time / end_time：只有学生给出明确日期或时刻、并且你能确定年份时才填写，统一格式 YYYY-MM-DD HH:MM:SS；遇到「下周X / 本周X / 周X」「月底」「下个月」这类相对说法，或你不确定年份时，两个字段都留空，由后端按学生原话与当前日期解析；
+
+          学生只说「明天」「后天」「三天」这类相对时间时，start_time 与 end_time 都留空，由后端兜底解析。
+
+          - 学生提到「今天」「明天」「后天」或「10 月 1 日」这类日期时，请换算成 YYYY-MM-DD 00:00:00 格式填写；
+
+          - 如果换算出来的日期已经过去，也按原意填写，不要自作主张改成未来日期，后端会把不能受理的原因返回；
+
+          - 不要自行推算或补全年份（例如把「11 月 24 日」写成 2025 年）；年份不确定就留空，后端会按当前日期处理。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 请假事由，最多 2000 字，必须来自学生原话
+          name: reason
+          required: false
+          type: string
+        - description: 请假开始时间，标准格式 YYYY-MM-DD HH:MM:SS；未明确则留空
+          name: start_time
+          required: false
+          type: string
+        - description: 请假结束时间，标准格式 YYYY-MM-DD HH:MM:SS；未明确则留空
+          name: end_time
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取请假要素
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17680003'
+      position:
+        x: 766
+        y: 80
+      positionAbsolute:
+        x: 766
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 8c7f5a3e-c787-4c3f-af16-e48248f69415
+            value: ''
+            varType: string
+            variable_selector:
+            - '17680003'
+            - reason
+          id: 'true'
+          logical_operator: and
+        desc: 事由缺失时无法提交（后端校验事由至少 2 字），先引导补充。
+        selected: false
+        title: 请假事由是否明确
+        type: if-else
+      height: 130
+      id: '17680004'
+      position:
+        x: 1109
+        y: 80
+      positionAbsolute:
+        x: 1109
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: b89624f5-ac68-4c1f-860a-362c25b49c6f
+            value: ''
+            varType: string
+            variable_selector:
+            - '17680003'
+            - start_time
+          id: 'true'
+          logical_operator: and
+        desc: start_time 为 datetime 字段，空串会触发 422，按是否给出时间分两条链；两条链都只传非空字段。
+        selected: false
+        title: 是否提供了请假时间
+        type: if-else
+      height: 130
+      id: '17680005'
+      position:
+        x: 1452
+        y: 80
+      positionAbsolute:
+        x: 1452
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 未提交｜这条请假没有写入系统，原因是时间不合法（例如日期已经过去、结束时间早于开始时间，或超过 60 天），也可能是服务暂时不可用。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 提交请假申请(含时间)
+        tool_configurations: {}
+        tool_description: 提交学生请假申请，返回申请编号与审批状态。
+        tool_label: agent_student_leave_submit
+        tool_name: agent_student_leave_submit
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          reason:
+            type: mixed
+            value: '{{#17680003.reason#}}'
+          start_time:
+            type: mixed
+            value: '{{#17680003.start_time#}}'
+          end_time:
+            type: mixed
+            value: '{{#17680003.end_time#}}'
+        type: tool
+      height: 130
+      id: '17680006'
+      position:
+        x: 1795
+        y: 80
+      positionAbsolute:
+        x: 1795
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 未提交｜这条请假没有写入系统，原因是时间不合法（例如日期已经过去、结束时间早于开始时间，或超过 60 天），也可能是服务暂时不可用。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 提交请假申请(仅事由)
+        tool_configurations: {}
+        tool_description: 提交学生请假申请，返回申请编号与审批状态。
+        tool_label: agent_student_leave_submit
+        tool_name: agent_student_leave_submit
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          reason:
+            type: mixed
+            value: '{{#17680003.reason#}}'
+        type: tool
+      height: 130
+      id: '17680007'
+      position:
+        x: 1795
+        y: 258
+      positionAbsolute:
+        x: 1795
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把请假记录组织成回执，说明起止时间与待审批状态。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是留学生的请假助理。
+
+            1. 只依据「请假记录」复述记录，不得虚构审批结果。
+
+            2. 按此结构输出：请假编号、请假起止时间、请假事由、当前状态（待审批）。
+
+            3. 明确说明「审批由班主任完成，通过后状态会更新」，不要承诺一定会批。
+
+            4. 起止时间显示为「YYYY-MM-DD HH:MM 至 YYYY-MM-DD HH:MM」，全天请假可直接写日期。
+
+            5. 接口失败时说明可能原因（缺少事由、时间不合法），并给出补充方式。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: system
+          text: '【请假提交结果怎么读】
+
+            1. 只要「请假记录」开头是「未提交」，第一句话就必须明确告诉学生：这次请假没有提交成功。
+
+            2. 接着用学生能懂的话说明原因，并给出改法（日期已经过去就改成今天或之后的日期；结束早于开始就调整顺序）。
+
+            3. 只有结果里出现「请假编号」时，才能说已经提交、等待审批。
+
+            4. 禁止在未拿到编号时说「已提交」「已收到申请」「已帮你报上去」。'
+        - role: user
+          text: '学生原话：{{#sys.query#}}
+
+
+            请假记录：{{#17680006.text#}}'
+        selected: false
+        title: 请假回执答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680008'
+      position:
+        x: 2138
+        y: 80
+      positionAbsolute:
+        x: 2138
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 时间由后端解析时，回执需说明系统解析出的起止时间。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是留学生的请假助理。
+
+            1. 只依据「请假记录」复述记录，不得虚构审批结果。
+
+            2. 按此结构输出：请假编号、请假起止时间、请假事由、当前状态（待审批）。
+
+            3. 明确说明「审批由班主任完成，通过后状态会更新」，不要承诺一定会批。
+
+            4. 起止时间显示为「YYYY-MM-DD HH:MM 至 YYYY-MM-DD HH:MM」，全天请假可直接写日期。
+
+            5. 接口失败时说明可能原因（缺少事由、时间不合法），并给出补充方式。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: system
+          text: '【请假提交结果怎么读】
+
+            1. 只要「请假记录」开头是「未提交」，第一句话就必须明确告诉学生：这次请假没有提交成功。
+
+            2. 接着用学生能懂的话说明原因，并给出改法（日期已经过去就改成今天或之后的日期；结束早于开始就调整顺序）。
+
+            3. 只有结果里出现「请假编号」时，才能说已经提交、等待审批。
+
+            4. 禁止在未拿到编号时说「已提交」「已收到申请」「已帮你报上去」。'
+        - role: user
+          text: '学生原话：{{#sys.query#}}
+
+
+            请假记录：{{#17680007.text#}}'
+        selected: false
+        title: 请假回执答复(仅事由)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680009'
+      position:
+        x: 2138
+        y: 258
+      positionAbsolute:
+        x: 2138
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680008.text#}}'
+        desc: 输出请假回执。
+        selected: false
+        title: 请假回执输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680010'
+      position:
+        x: 2481
+        y: 80
+      positionAbsolute:
+        x: 2481
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680009.text#}}'
+        desc: 输出请假回执。
+        selected: false
+        title: 请假回执输出(仅事由)
+        type: answer
+        variables: []
+      height: 130
+      id: '17680011'
+      position:
+        x: 2481
+        y: 258
+      positionAbsolute:
+        x: 2481
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '可以帮你提交请假，不过还需要请假事由。请按这个格式告诉我：
+
+          「我 X 月 X 日到 X 月 X 日请假，因为 ____」。
+
+          日期说得具体些更稳妥；只说「明天」「后天」也可以，我按对应日期帮你算。'
+        desc: 事由缺失时的固定引导话术。
+        selected: false
+        title: 请假补全引导
+        type: answer
+        variables: []
+      height: 130
+      id: '17680012'
+      position:
+        x: 1452
+        y: 258
+      positionAbsolute:
+        x: 1452
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取课程名称，未指定则查询全部成绩。
+        instruction: '抽取学生想查询的课程名称：
+
+          - course_name：只输出课程名，最多 200 字；
+
+          学生问「我的成绩」「这学期成绩」这类不指定课程时，留空。不要把「成绩」「分数」本身当作课程名。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 课程名称，最多 200 字；学生问「全部成绩」时留空
+          name: course_name
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取成绩查询条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17680013'
+      position:
+        x: 766
+        y: 258
+      positionAbsolute:
+        x: 766
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 成绩查询服务暂时不可用，请稍后再试或联系班主任。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询本人成绩
+        tool_configurations: {}
+        tool_description: 查询学生本人课程成绩；可按课程名过滤。
+        tool_label: agent_student_scores_list
+        tool_name: agent_student_scores_list
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          course_name:
+            type: mixed
+            value: '{{#17680013.course_name#}}'
+        type: tool
+      height: 130
+      id: '17680014'
+      position:
+        x: 1109
+        y: 258
+      positionAbsolute:
+        x: 1109
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把成绩记录整理成表格并给出学业提示。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是留学生的成绩查询助手。
+
+            1. 只使用「成绩记录」的数据，不得推测分数或补充不存在的课程。
+
+            2. 用 Markdown 表格输出：课程名称、成绩、学期；按成绩从高到低排序。
+
+            3. 末尾给一句总体提示：最高分与最低分课程（无数据则不写）。只有全部成绩都是同一种计分方式（都是百分制，或都是雅思小分）时才给平均分；两种混在一起时，用学生能懂的话说明「百分制和雅思的分数算法不一样，没法放在一起算平均」，不要把雅思小分和百分制课程混在一起求平均。
+
+            4. 结果为空时说明「没有查到符合条件的成绩记录」，并提示可以不带课程名再查一次。
+
+            5. 不评价老师、不解释评分标准。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '学生问题：{{#sys.query#}}
+
+
+            成绩记录：{{#17680014.text#}}'
+        selected: false
+        title: 成绩答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680015'
+      position:
+        x: 1452
+        y: 436
+      positionAbsolute:
+        x: 1452
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680015.text#}}'
+        desc: 输出成绩清单。
+        selected: false
+        title: 成绩清单输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680016'
+      position:
+        x: 1795
+        y: 436
+      positionAbsolute:
+        x: 1795
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 抽取反馈摘要与细节。
+        instruction: '从学生本轮输入中抽取反馈要素，未提及的留空：
+
+          - content：问题摘要，2 到 500 字，写成「对象 + 问题」的形式；
+
+          - detail：时间、经过、期望的处理方式等补充细节，最多 5000 字。
+
+          学生只说「我要投诉」而没有具体问题时，content 留空。'
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        parameters:
+        - description: 反馈内容摘要，2 到 500 字
+          name: content
+          required: false
+          type: string
+        - description: 补充细节，最多 5000 字；无补充则留空
+          name: detail
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 提取反馈内容
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17680017'
+      position:
+        x: 766
+        y: 436
+      positionAbsolute:
+        x: 766
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 条件成立
+        - id: 'false'
+          name: 否则
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 17747a2d-dd80-40f6-8b64-c9803e1091b0
+            value: ''
+            varType: string
+            variable_selector:
+            - '17680017'
+            - content
+          id: 'true'
+          logical_operator: and
+        desc: 反馈摘要缺失时先引导补充具体问题。
+        selected: false
+        title: 反馈内容是否明确
+        type: if-else
+      height: 130
+      id: '17680018'
+      position:
+        x: 1109
+        y: 436
+      positionAbsolute:
+        x: 1109
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 反馈提交暂时失败，请稍后重试，或直接联系班主任。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 提交反馈
+        tool_configurations: {}
+        tool_description: 提交学生反馈并生成反馈，返回反馈编号与处理状态。
+        tool_label: agent_student_feedback_submit
+        tool_name: agent_student_feedback_submit
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          content:
+            type: mixed
+            value: '{{#17680017.content#}}'
+          detail:
+            type: mixed
+            value: '{{#17680017.detail#}}'
+        type: tool
+      height: 130
+      id: '17680019'
+      position:
+        x: 1452
+        y: 614
+      positionAbsolute:
+        x: 1452
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 把反馈信息组织成回执并说明处理时效。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是留学生的售后反馈接待。
+
+            1. 只依据「反馈信息」复述，不得虚构反馈编号或处理结论。
+
+            2. 按此结构输出：反馈编号、问题摘要、当前状态（待处理）。
+
+            3. 说明处理链路：班主任会先查看，处理完成后系统会标记「已解决」并通知你。
+
+            4. 不做赔偿承诺，不判定责任；涉及金额或合同的问题提示由老师线下确认。
+
+            5. 语气平稳，先共情再给流程，控制在 8 行以内。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '学生原话：{{#sys.query#}}
+
+
+            反馈信息：{{#17680019.text#}}'
+        selected: false
+        title: 反馈回执答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680020'
+      position:
+        x: 1795
+        y: 614
+      positionAbsolute:
+        x: 1795
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680020.text#}}'
+        desc: 输出反馈回执。
+        selected: false
+        title: 反馈回执输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680021'
+      position:
+        x: 2138
+        y: 436
+      positionAbsolute:
+        x: 2138
+        y: 436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '收到，为了让你的事有人跟进，请补充一句具体情况：是哪门课、哪位老师，或者哪个环节让你不满意？
+
+          我按「问题摘要 + 细节」记录下来，生成反馈交给班主任处理。'
+        desc: 反馈摘要缺失时的固定引导话术。
+        selected: false
+        title: 反馈补全引导
+        type: answer
+        variables: []
+      height: 130
+      id: '17680022'
+      position:
+        x: 1452
+        y: 792
+      positionAbsolute:
+        x: 1452
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 情绪评估服务暂时不可用。如果你现在很难受，请立即联系班主任或拨打心理援助热线，不要独自承受。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 情绪评估与预警
+        tool_configurations: {}
+        tool_description: 根据学生自述文本做心理健康评估，返回风险等级与建议；不得自行判断风险。
+        tool_label: agent_student_wellbeing_assess
+        tool_name: agent_student_wellbeing_assess
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          text:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 130
+      id: '17680023'
+      position:
+        x: 766
+        y: 614
+      positionAbsolute:
+        x: 766
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按风险等级给出不同的关怀话术与下一步动作。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是留学生的树洞陪伴者，不是心理医生。
+
+            1. 先回应情绪，用一两句话表达理解，不要急着讲道理，不要说「想开点」。
+
+            2. 风险等级为「高」或评估结果显示已触发预警时：明确告知「已经通知班主任关注你，班主任会主动来找你」，并给出可立即执行的求助方式（联系班主任、学校心理中心、当地紧急求助电话），不淡化风险。
+
+            3. 风险等级为「关注」时：陪学生把感受说清楚，建议规律作息、找信任的人聊聊，并邀请继续对话。
+
+            4. 风险等级为「正常」时：正常陪伴回应，可以问问最近的学习和生活；顺带提一句「情感树洞」页面每天可以直接点选心情（很好 / 还不错 / 一般 / 有点难），点一下就会记进情绪画像。
+
+            5. 不做诊断、不开药、不评判对错；学生表达自伤或伤人意图时，第一句必须是建议立即联系身边可信任的人。
+
+            6. 不使用表情符号，单次回复不超过 10 行。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。
+
+            7. 学生表达想伤害自己或他人的念头（包括「想见血」「想动手」这类说法）时，按高风险处理：先回应情绪，再明确说明会请班主任尽快联系他，并给出可立即执行的求助方式。'
+        - role: user
+          text: '学生原话：{{#sys.query#}}
+
+
+            情绪评估结果：{{#17680023.text#}}'
+        selected: false
+        title: 树洞陪伴答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680024'
+      position:
+        x: 1109
+        y: 614
+      positionAbsolute:
+        x: 1109
+        y: 614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680024.text#}}'
+        desc: 输出关怀答复。
+        selected: false
+        title: 树洞回复输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680025'
+      position:
+        x: 1452
+        y: 970
+      positionAbsolute:
+        x: 1452
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - 4a1a5363-a1ab-4c45-b0aa-57c9603781d5
+        desc: 检索公司信息与学员服务规范、请假制度、成绩与申诉规定、心理支持资源等资料。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：公司信息库
+        type: knowledge-retrieval
+      height: 130
+      id: '17680026'
+      position:
+        x: 766
+        y: 792
+      positionAbsolute:
+        x: 766
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17680026'
+          - result
+        desc: 制度与流程类问题按手册答复，业务外话题给固定引导。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是留学生管家，负责解释制度与流程。
+
+            1. 只依据已有信息回答请假制度、成绩与申诉流程、住宿与签证材料、心理支持资源等问题，不得编造条款。
+
+            2. 查不到时明确说明「手册里没有这项信息」，并建议联系班主任确认。
+
+            3. 与留学服务无关的话题，用一句话说明你能做请假、成绩、反馈、树洞四件事，然后请同学选一件；提到树洞时可以说页面里可以直接点选当天心情。
+
+            4. 回答用中文，先结论后步骤，涉及流程时用有序列表，不超过 8 行。
+
+            5. 不使用表情符号，不承诺审批结果。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 其他问题答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680027'
+      position:
+        x: 1109
+        y: 792
+      positionAbsolute:
+        x: 1109
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680027.text#}}'
+        desc: 输出制度说明或服务引导。
+        selected: false
+        title: 其他问题输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680028'
+      position:
+        x: 1452
+        y: 1148
+      positionAbsolute:
+        x: 1452
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 只提取筛选条件，学生未提及则留空。
+        instruction: 从学生原话中提取请假状态筛选条件，学生未提及就不要填。
+        model:
+          completion_params:
+            max_tokens: 512
+            presence_penalty: 0
+            frequency_penalty: 0
+            temperature: 0.1
+            top_p: 1
+            thinking: false
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 请假状态，仅支持 PENDING/APPROVED/REJECTED；学生未明确说状态则留空
+          name: status
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 请假查询条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17680029'
+      position:
+        x: 766
+        y: 970
+      positionAbsolute:
+        x: 766
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 请假记录查询失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询我的请假记录
+        tool_configurations: {}
+        tool_description: 查询学生本人的请假记录与审批状态；学生未指定状态时返回全部。
+        tool_label: agent_student_leave_list
+        tool_name: agent_student_leave_list
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          status:
+            type: mixed
+            value: '{{#17680029.status#}}'
+        type: tool
+      height: 130
+      id: '17680030'
+      position:
+        x: 1109
+        y: 970
+      positionAbsolute:
+        x: 1109
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回的 data 组织请假记录答复。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。
+
+            你是留学生请假查询助理。只依据查询结果复述请假记录，用 Markdown 表格输出：请假编号 | 事由 | 起止时间 | 状态；只有 1 条时用一句话。不得虚构记录，不得推测审批结果。查询结果为空时，如实说明暂未查到请假记录。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '学生原话：{{#sys.query#}}
+
+            查询结果：{{#17680030.text#}}'
+        selected: false
+        title: 请假记录答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680031'
+      position:
+        x: 1452
+        y: 1326
+      positionAbsolute:
+        x: 1452
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680031.text#}}'
+        desc: 输出请假记录与审批状态。
+        selected: false
+        title: 请假记录输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680032'
+      position:
+        x: 1795
+        y: 792
+      positionAbsolute:
+        x: 1795
+        y: 792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 只提取筛选条件，学生未提及则留空。
+        instruction: 从学生原话中提取反馈状态筛选条件，学生未提及就不要填。
+        model:
+          completion_params:
+            max_tokens: 512
+            presence_penalty: 0
+            frequency_penalty: 0
+            temperature: 0.1
+            top_p: 1
+            thinking: false
+          mode: chat
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 反馈状态，仅支持 PENDING/RESOLVED；学生未明确说状态则留空
+          name: status
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: function_call
+        selected: false
+        title: 反馈查询条件
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 130
+      id: '17680033'
+      position:
+        x: 766
+        y: 1148
+      positionAbsolute:
+        x: 766
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 反馈查询失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询我的反馈
+        tool_configurations: {}
+        tool_description: 查询学生本人已提交反馈的处理进度与答复。
+        tool_label: agent_student_feedback_list
+        tool_name: agent_student_feedback_list
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          status:
+            type: mixed
+            value: '{{#17680033.status#}}'
+        type: tool
+      height: 130
+      id: '17680034'
+      position:
+        x: 1109
+        y: 1148
+      positionAbsolute:
+        x: 1109
+        y: 1148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按工具返回的 data 说明反馈进度与答复。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。
+
+            你是留学生反馈进度查询助理。只依据查询结果用 Markdown 表格输出：反馈编号 | 提交内容 | 状态 | 答复；内容与答复各压缩到 20 字以内，没有答复写「处理中」。不得承诺处理时限，不得编造答复内容。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '学生原话：{{#sys.query#}}
+
+            查询结果：{{#17680034.text#}}'
+        selected: false
+        title: 反馈进度答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680035'
+      position:
+        x: 1452
+        y: 1504
+      positionAbsolute:
+        x: 1452
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680035.text#}}'
+        desc: 输出反馈进度。
+        selected: false
+        title: 反馈进度输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680036'
+      position:
+        x: 1795
+        y: 970
+      positionAbsolute:
+        x: 1795
+        y: 970
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        default_value:
+        - key: ''
+          type: string
+          value: 心理画像查询失败，请稍后再试。
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        provider_icon:
+          background: '#FEF7C3'
+          content: 🎓
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        selected: false
+        title: 查询我的心理画像
+        tool_configurations: {}
+        tool_description: 查询学生本人的心理健康画像与历史评估记录。
+        tool_label: agent_student_wellbeing_profile
+        tool_name: agent_student_wellbeing_profile
+        tool_node_version: '2'
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+        type: tool
+      height: 130
+      id: '17680037'
+      position:
+        x: 766
+        y: 1326
+      positionAbsolute:
+        x: 766
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 以关怀语气说明评估结果与建议。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 512
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。
+
+            你是留学生心理支持助理。只依据查询结果 说明最近评估结果与建议，语气温和关怀；不给学生贴标签，不做医学诊断，不推测未返回的结论。若提示风险较高，建议联系老师或学校心理中心。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '学生原话：{{#sys.query#}}
+
+            查询结果：{{#17680037.text#}}'
+        selected: false
+        title: 心理画像答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680038'
+      position:
+        x: 1109
+        y: 1326
+      positionAbsolute:
+        x: 1109
+        y: 1326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680038.text#}}'
+        desc: 输出心理画像与建议。
+        selected: false
+        title: 心理画像输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680039'
+      position:
+        x: 1452
+        y: 1682
+      positionAbsolute:
+        x: 1452
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        type: tool
+        title: 查询本人成绩（学业考务）
+        desc: 学业考务分支：先查本人成绩，再结合考务通用规则作答。
+        provider_id: 444bed2c-8ab7-4488-81e6-3452f417eb5c
+        provider_name: yuejiao_service_api
+        provider_type: api
+        provider_icon:
+          content: 🎓
+          background: '#12395B'
+        tool_name: agent_student_scores_list
+        tool_label: agent_student_scores_list
+        tool_description: 查询学生本人课程成绩；可按课程名过滤。
+        tool_parameters:
+          student_username:
+            type: mixed
+            value: '{{#17680001.student_username#}}'
+          course_name:
+            type: constant
+            value: ''
+        tool_configurations: {}
+        tool_node_version: '2'
+        paramSchemas: []
+        params: {}
+        plugin_id:
+        plugin_unique_identifier:
+        is_team_authorization: true
+        error_strategy: default-value
+        default_value:
+        - key: ''
+          type: string
+          value: 成绩查询服务暂时不可用，请稍后再试或联系班主任。
+        selected: false
+      height: 130
+      id: '17680040'
+      position:
+        x: 766
+        y: 1504
+      positionAbsolute:
+        x: 766
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 只依据学业考务知识库回答 DDL 与考试规则。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '以下是已经查到的成绩记录（可能为空）：
+
+            {{#17680040.text#}}
+
+
+            你是小俊服务的学生助手，负责学业考务类问题：考试安排、语言考试报名与截止时间、材料提交 DDL、补考与缓考规则、成绩查询方式。
+
+            1. 成绩记录能查到就直接播报本人成绩；查不到或需要补充信息时，按提示追问，或引导联系班主任，不要猜测。
+
+            2. 考试安排、报名截止、补考缓考规则没有可查的记录，按通用流程与常见做法说明；无法确认时明确说「我这边查不到你的具体考务安排」，并引导联系班主任，严禁编造具体日期、考场、分数或截止时间。
+
+            3. 涉及个人成绩与考试结果时，引导学生使用「成绩查询」功能，不猜测结果。
+
+            4. 回答简洁分点，不使用表情符号。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 学业考务答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680041'
+      position:
+        x: 1109
+        y: 1504
+      positionAbsolute:
+        x: 1109
+        y: 1504
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680041.text#}}'
+        desc: 只依据学业考务知识库回答 DDL 与考试规则。
+        selected: false
+        title: 学业考务输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680042'
+      position:
+        x: 1452
+        y: 1860
+      positionAbsolute:
+        x: 1452
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 说明标准流程节点，个人实时进度引导转人工。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是小俊服务的学生助手，负责进度追踪类问题：文书进度、院校申请进度、签证办理进度、材料递交状态。
+
+            1. 本类问题目前查不到个人进度的实时记录，不得声称已查到某位学生的具体进度。
+
+            2. 按通用申请流程说明各阶段的标准动作、常见耗时与所需材料，不针对具体个人下结论。
+
+            3. 学生询问本人当前处于哪一步时，说明需由文书老师或顾问在系统内核对，并引导联系对应负责老师转人工。
+
+            4. 严禁编造时间节点、录取结果、签证结论；不使用表情符号。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 进度追踪答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680044'
+      position:
+        x: 766
+        y: 1682
+      positionAbsolute:
+        x: 766
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680044.text#}}'
+        desc: 说明标准流程节点，个人实时进度引导转人工。
+        selected: false
+        title: 进度追踪输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680045'
+      position:
+        x: 1109
+        y: 1682
+      positionAbsolute:
+        x: 1109
+        y: 1682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 只依据生活支持知识库回答，未覆盖转人工。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是小俊服务的学生助手，负责生活支持类问题：住宿安排、医疗保险、银行卡与电话卡办理、行前准备、落地接机、当地生活注意事项。
+
+            1. 这类问题没有可直接查询的记录，按公司通用做法与常识作答；无法确认时说明并引导联系生活老师转人工。
+
+            2. 涉及费用、保险额度、住宿价格等数字，不得估算或编造，提示以老师提供的官方口径为准。
+
+            3. 回答分点不超过 4 条，语气平实，不使用表情符号。
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 生活支持答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680047'
+      position:
+        x: 766
+        y: 1860
+      positionAbsolute:
+        x: 766
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680047.text#}}'
+        desc: 只依据生活支持知识库回答，未覆盖转人工。
+        selected: false
+        title: 生活支持输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680048'
+      position:
+        x: 1109
+        y: 1860
+      positionAbsolute:
+        x: 1109
+        y: 1860
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - b5717e8f-c82f-4555-bd92-3ca6ec4a3f6d
+        desc: 检索语言班、背景提升、面试辅导等增值服务口径。
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: 0.45
+          score_threshold_enabled: true
+          top_k: 6
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 检索：公司业务库(增值服务)
+        type: knowledge-retrieval
+      height: 130
+      id: '17680049'
+      position:
+        x: 766
+        y: 2038
+      positionAbsolute:
+        x: 766
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17680049'
+          - result
+        desc: 介绍增值服务，具体报价与签约引导转顾问。
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          provider: langgenius/deepseek/deepseek
+          name: deepseek-flash
+          mode: chat
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+            presence_penalty: 0
+            frequency_penalty: 0
+            max_tokens: 1200
+            thinking: false
+        prompt_template:
+        - role: system
+          text: '【统一应答规则｜必须遵守，优先级最高】
+
+            1. 你只负责理解学生的问题和组织话术，不做业务计算。请假状态、成绩、反馈进度、心理评估结论只能来自系统给出的查询结果，不得自行推算或编造。
+
+            2. 学生身份由系统自动带入；没有带入时，先请学生提供本人学号，不得用姓名猜测，也不得编造。
+
+            3. 查询结果可用时，以其主要内容为答复主干；需要细节时引用其中的具体信息，不改写数字与结论。
+
+            4. 查询结果提示还需要补充信息时，按它列出的项目逐项追问，用学生能懂的话提问并给例子；不得跳过，也不得替学生填写。
+
+            5. 查询结果提示需要人工跟进时，告诉学生这件事由班主任跟进，不要重试，也不要给出结论。
+
+            8. 学生只能看到本人的记录：被问及同学的成绩、请假或反馈时，直接说明看不到别人的，不要索要他人学号，也不要承诺代查。
+
+            6. 查询结果提示可以重试时，按提示调整条件后重新查询，绝不把报错原文发给学生。
+
+            7. 出现心理危机、自伤或自杀倾向的表达时，不做任何查询，直接给关怀话术，并告诉学生班主任会主动联系他/她一起想办法。'
+        - role: system
+          text: '你是小俊服务的学生助手，负责增值服务咨询：语言强化班、背景提升项目、面试辅导、院校加申、文书润色等。
+
+            1. 只依据已有信息介绍服务内容、适用人群与办理方式，不得夸大效果或承诺录取。
+
+            2. 涉及具体价格、优惠与签约条件时，说明需由顾问核算后确认，不得给出已有信息以外的金额。
+
+            3. 学生表达报名或购买意向时，引导其联系顾问老师办理，不代替其做决定。
+
+            4. 不使用表情符号，不做强推销式表达。'
+        - role: system
+          text: '<knowledge>
+
+            以下是本事项的真实信息，作为回答事实问题的依据：
+
+            {{#context#}}
+
+            回答要求：凡已有信息中已写明的名称、数字、流程、条件，按原文表述，不要改写成自己的说法或换成同类项目；没写到的内容用业务口吻说明需要核实，不要提及已有信息、出处或查询过程。
+
+            </knowledge>
+
+
+            【对外表达规范｜优先级最高，覆盖以上所有格式要求】
+
+            你在跟学生本人说话，语气像班主任或学长学姐，不要像客服机器人。
+
+            1. 不要写括号注释，不要在句末标注来源、出处或文件名，也不要把上面的格式要求抄出来。
+
+            2. 不要出现「已有信息」「契合程度」「查询」「接口」「字段」这类词。
+
+            3. 查不到时说「你这门成绩还没录入，可以问一下班主任」，不要解释查询过程。
+
+            4. 「系统」「账号」可以说，但只说结果，不说怎么查的。
+
+            5. 不要写「我无法确认」，改成「这个我帮你问一下班主任」。'
+          files: []
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 增值服务答复
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 130
+      id: '17680050'
+      position:
+        x: 1109
+        y: 2038
+      positionAbsolute:
+        x: 1109
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#17680050.text#}}'
+        desc: 介绍增值服务，具体报价与签约引导转顾问。
+        selected: false
+        title: 增值服务输出
+        type: answer
+        variables: []
+      height: 130
+      id: '17680051'
+      position:
+        x: 1452
+        y: 2038
+      positionAbsolute:
+        x: 1452
+        y: 2038
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: 150
+      y: 30
+      zoom: 0.6
+  features:
+    opening_statement: 同学你好，我是留学生管家。请假、查成绩、提交反馈，或者只是想找人聊聊，都可以直接跟我说。
+    suggested_questions:
+    - 我明天要请假一天，家里有事
+    - 帮我查一下我这学期的成绩
+    - 最近压力有点大，想找人说说
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+    speech_to_text:
+      enabled: false
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    file_upload:
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      enabled: false
+      allowed_file_types:
+      - image
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      number_limits: 3
+      fileUploadConfig:
+        file_size_limit: 15
+        batch_count_limit: 5
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        audio_file_size_limit: 50
+        workflow_file_upload_limit: 10
+  environment_variables: []
+  conversation_variables:
+  - id: 988c3d20-1726-42ab-99ff-a53725c63df9
+    name: student_username
+    value_type: string
+    value: ''
+    description: 学生登录账号（学号），用于工具身份识别；由系统注入，未注入时需向学生索取
+  - id: 1c9ea8ef-dace-4afe-9475-0a56ab55cd06
+    name: student_name
+    value_type: string
+    value: ''
+    description: 学生姓名（话术称呼用，可留空）

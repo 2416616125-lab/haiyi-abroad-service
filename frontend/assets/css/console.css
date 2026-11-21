@@ -1,0 +1,375 @@
+/* ==========================================================================
+   办事平台（学员端 / 员工端 / 管理后台）视觉对齐官网：
+   深墨色侧栏与顶栏 + 暖白工作区 + 金色高亮。
+   只覆盖骨架与常用组件，不改动数据密度。
+   ========================================================================== */
+
+:root {
+  --ink: #101820;
+  --ink-soft: #26333D;
+  --navy: #16283A;
+  --navy-deep: #0B1620;
+  --navy-tint: #EDF1F4;
+  --gold: #B08A46;
+  --gold-soft: #E6D0A6;
+  --paper: #F7F5F0;
+  --paper-deep: #F1EEE7;
+  --line: #E4DFD4;
+  --line-soft: #EDE9DF;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 32, .04);
+  --shadow-md: 0 12px 32px rgba(16, 24, 32, .08);
+  --shadow-lg: 0 28px 70px rgba(9, 16, 24, .18);
+  --header-h: 72px;
+}
+
+body { background: #F7F5F0; }
+
+/* ---------------------------------------------------------------- 骨架 */
+
+.shell { background: #F7F5F0; }
+
+.sidebar {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(176, 138, 70, .14), transparent 60%),
+    linear-gradient(180deg, #0A0F16 0%, #0C141D 100%);
+  border-right: 1px solid rgba(255, 255, 255, .07);
+  padding: 24px 14px 16px;
+}
+.sidebar .brand { border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.sidebar .brand-mark {
+  background: linear-gradient(155deg, rgba(230, 208, 166, .22), rgba(230, 208, 166, .04));
+  border: 1px solid rgba(230, 208, 166, .45);
+  box-shadow: none;
+  color: #F1DDB5;
+  border-radius: 4px;
+}
+.sidebar .brand-text strong { color: #F5F2EB; font-size: 17px; letter-spacing: .1em; }
+.sidebar .brand-text span { color: rgba(255, 255, 255, .32); letter-spacing: .2em; }
+
+.sidebar-nav .group-label {
+  color: rgba(255, 255, 255, .3); letter-spacing: .2em; font-size: 10px;
+  padding: 18px 10px 8px;
+}
+.sidebar-nav a {
+  height: 40px; color: rgba(255, 255, 255, .62); font-size: 13.5px; letter-spacing: .03em;
+  border-radius: 4px;
+}
+.sidebar-nav a svg { color: rgba(255, 255, 255, .38); }
+.sidebar-nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.sidebar-nav a:hover svg { color: rgba(255, 255, 255, .8); }
+.sidebar-nav a.is-active {
+  background: linear-gradient(90deg, rgba(176, 138, 70, .22), rgba(176, 138, 70, .06));
+  color: #F1DDB5; font-weight: 500;
+}
+.sidebar-nav a.is-active svg { color: #E6D0A6; }
+.sidebar-nav a.is-active::before { background: #D9B36C; left: -14px; width: 2px; }
+
+/* 侧栏待办数量：与菜单同深色底，用高饱和小圆角标签保证可读 */
+.sidebar-nav a .nav-badge {
+  margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9px; background: #C2584B; color: #fff;
+  font-size: 11px; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.sidebar-nav a .nav-badge[data-tone="warn"] { background: #B08A46; }
+.sidebar-nav a .nav-badge[data-tone="info"] { background: #4A6E8A; }
+
+.sidebar-foot { border-top: 1px solid rgba(255, 255, 255, .08); }
+.user-card { border-radius: 5px; }
+.user-card:hover { background: rgba(255, 255, 255, .05); }
+.user-card .avatar {
+  background: rgba(230, 208, 166, .16); color: #F1DDB5;
+  border: 1px solid rgba(230, 208, 166, .32); border-radius: 4px;
+}
+.user-card .who b { color: #F2EFE8; font-weight: 500; }
+.user-card .who span { color: rgba(255, 255, 255, .38); }
+.sidebar [data-logout] { color: rgba(255, 255, 255, .42); }
+.sidebar [data-logout]:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.sidebar .tiny.muted, .sidebar .row a.tiny { color: rgba(255, 255, 255, .32) !important; }
+.sidebar .tiny.muted:hover, .sidebar .row a.tiny:hover { color: #E6D0A6 !important; }
+
+.topbar {
+  height: 70px;
+  background: #0A0F16;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  padding: 0 32px;
+}
+.topbar h1 { color: #F5F2EB; font-size: 16.5px; font-weight: 400; letter-spacing: .06em; }
+.topbar .crumbline { color: rgba(255, 255, 255, .34); letter-spacing: .1em; font-size: 11px; }
+.topbar .btn-icon { color: rgba(255, 255, 255, .5); }
+.topbar .btn-icon:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.topbar .badge-plain {
+  background: rgba(255, 255, 255, .07); color: rgba(255, 255, 255, .62);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.content { padding: 30px 32px 60px; background: #F7F5F0; }
+
+.page-head h2 { font-weight: 500; letter-spacing: .02em; color: #0E1A26; }
+.page-head p { color: #6B7883; }
+
+/* ---------------------------------------------------------------- 组件 */
+
+.card, .tile, .table-wrap, .list-panel {
+  border-radius: 6px; border-color: #E4DFD4; box-shadow: none;
+  background: #fff;
+}
+.card { padding: 22px 24px; }
+.card-head h3 { font-weight: 500; letter-spacing: .02em; }
+.card--quiet { background: #fff; }
+
+.tile { padding: 18px 20px; }
+.tile .value { font-weight: 500; letter-spacing: .01em; }
+.tile--accent {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(176, 138, 70, .22), transparent 60%),
+    linear-gradient(160deg, #0C141D, #101B26);
+  border-color: #101B26;
+}
+.tile--accent .value { color: #F1DDB5; }
+.tile--gold { background: #FBF6EA; border-color: #EBDCBB; }
+/* 高风险指标卡：与 .tile--gold 同理，必须在本文件里再声明一次，
+   否则会被上面 `.card, .tile { background:#fff }` 盖掉。 */
+.tile--danger { background: #FBEBE8; border-color: #EFC9C2; }
+
+.btn {
+  background: #101B26; border-radius: 4px; font-weight: 500; letter-spacing: .04em;
+  font-size: 14px; height: 42px; padding: 0 20px;
+}
+.btn:hover { background: #17293A; box-shadow: 0 10px 24px rgba(16, 27, 38, .16); }
+.btn-ghost { border-color: #D3CCC0; color: #1B2A36; }
+.btn-ghost:hover { background: #F1EEE7; border-color: #B08A46; }
+.btn-gold { background: #B08A46; }
+.btn-gold:hover { background: #9C7838; }
+.btn-link { color: #1B3A52; }
+.btn-link:hover { color: #B08A46; }
+
+.badge { border-radius: 3px; }
+.badge-plain { background: #F1EEE7; }
+.badge-gold { background: #FBF3E2; color: #8A6520; }
+
+table.data th {
+  background: #F4F1EA; color: #6B7883; letter-spacing: .1em;
+  font-size: 10.5px; text-transform: uppercase;
+}
+table.data td { border-bottom-color: #EFEBE2; }
+table.data tbody tr:hover td { background: #FBF9F4; }
+
+.input, .select, .textarea { border-radius: 4px; border-color: #D9D3C7; }
+.input:focus, .select:focus, .textarea:focus { border-color: #B08A46; box-shadow: 0 0 0 3px rgba(176, 138, 70, .12); }
+.chip { border-radius: 999px; }
+.chip.is-active { background: #101B26; border-color: #101B26; }
+
+.timeline-item::before { border-color: #101B26; }
+.bar-row .fill { background: #16283A; }
+.progress i { background: #16283A; }
+
+.page-head + .card, .stack > .card { }
+
+/* 页内对话 & 悬浮助手：与官网一致的金线深色 */
+.assistant-launcher {
+  background: #0B1119; box-shadow: 0 16px 38px rgba(6, 10, 16, .32);
+}
+.assistant-launcher:hover { box-shadow: 0 20px 46px rgba(6, 10, 16, .42); }
+.assistant-launcher .ico { background: rgba(230, 208, 166, .14); color: #F1DDB5; }
+.assistant-head { background: linear-gradient(135deg, #0B1119, #16283A); }
+.assistant-panel { border-radius: 10px; border-color: #E4DFD4; }
+.assistant-input button { background: #101B26; border-radius: 50%; }
+.assistant-input button:hover { background: #17293A; }
+.chat-console .msg--bot { border-radius: 6px; }
+.msg--me { background: #101B26; border-radius: 6px; }
+.assistant-suggest button, .chat-suggest button { border-radius: 999px; }
+.assistant-suggest button:hover, .chat-suggest button:hover { border-color: #B08A46; color: #8A6520; }
+
+/* 管理后台的表单角色选择 */
+.role-picker label { border-radius: 999px; }
+.role-picker label:has(input:checked) { border-color: #B08A46; background: #FBF3E2; color: #8A6520; }
+
+@media (max-width: 900px) {
+  .topbar { padding: 0 18px; height: 62px; }
+  .content { padding: 20px 18px 48px; }
+  /* 工作台/学员页的两栏布局写在内联样式里，窄屏必须单列，
+     否则右侧卡片会被挤出可视区形成横向滚动。 */
+  .content-inner .grid[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+}
+
+/* ---------------------------------------------------------------- 修复：按钮变体被 .btn 覆盖 */
+
+/* console.css 里的 .btn 在 app.css 的 .btn-ghost 之后声明，
+   同权重会把 ghost/white 的背景刷成深色，而文字仍是深色 → 看不见。 */
+.btn { color: #fff; }
+.btn-ghost { background: transparent; color: #1B2A36; border-color: #D3CCC0; }
+.btn-ghost:hover { background: #F1EEE7; color: #1B2A36; border-color: #B08A46; box-shadow: none; }
+.btn-white { background: #fff; color: #101B26; }
+.btn-white:hover { background: #F1EEE7; color: #101B26; }
+.btn-gold { background: #B08A46; color: #fff; }
+.btn-gold:hover { background: #9C7838; color: #fff; }
+.btn-link { background: none; }
+
+/* 下拉/输入框：固定高度 + 上下 10px 内边距会把 14px 文字压掉半行 */
+.input, .select { padding-top: 0; padding-bottom: 0; }
+.select { padding-right: 32px; line-height: normal; }
+.input { line-height: normal; }
+
+/* 侧栏品牌英文副标：词太长会折成两行并顶到边缘 */
+.sidebar .brand { align-items: center; }
+.sidebar .brand-text { min-width: 0; }
+.sidebar .brand-text span {
+  white-space: nowrap; font-size: 8px; letter-spacing: .08em;
+  color: rgba(255, 255, 255, .34);
+}
+
+/* 侧栏文字按钮（注销账号）：与普通链接视觉一致 */
+.sidebar-link {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: inherit; letter-spacing: inherit;
+}
+.sidebar-link:hover { color: #E6D0A6 !important; }
+
+/* 侧栏「注销账号」比普通说明文字稍亮一点 */
+.sidebar .tiny.muted.sidebar-link { color: rgba(255, 255, 255, .46) !important; }
+.sidebar .tiny.muted.sidebar-link:hover { color: #E6D0A6 !important; }
+
+/* 侧栏遮罩：独立层级（70），低于侧栏（80），高于内容 */
+.sidebar-mask {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(6, 10, 16, .46);
+}
+@media (min-width: 901px) {
+  .sidebar-mask { display: none !important; }
+}
+
+/* 列表多选与软删除控件 */
+.btn-danger { background: #93302A; color: #fff; border-color: #93302A; }
+.btn-danger:hover { background: #7E2621; border-color: #7E2621; color: #fff; }
+.btn-danger:disabled { opacity: .42; cursor: not-allowed; }
+.btn-ghost.btn-danger { background: transparent; color: #93302A; border-color: #E3C3BF; }
+.btn-ghost.btn-danger:hover { background: #FBEDEB; border-color: #93302A; color: #93302A; }
+
+.check-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #5A6B78; cursor: pointer; }
+.check-inline input { accent-color: #12395B; width: 15px; height: 15px; }
+
+table.data .col-select { width: 42px; padding-right: 0; }
+table.data .col-select input { accent-color: #12395B; width: 15px; height: 15px; cursor: pointer; }
+table.data tr.is-deleted td { color: #9AA6AF; }
+table.data tr.is-deleted td.primary { text-decoration: line-through; }
+.badge-deleted { background: #F3EFE8; color: #8C7A5E; }
+
+/* 筛选区数字输入框：隐藏步进箭头（每次只加 1，实际靠键盘输入），同时保留滚轮外的正常输入 */
+input.input[type="number"]::-webkit-outer-spin-button,
+input.input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+input.input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* 批量删除未勾选时用中性灰，避免浅红看起来像「已激活」 */
+.btn-danger:disabled,
+.btn-danger:disabled:hover {
+  background: #E8E4DC; border-color: #E8E4DC; color: #9C978E;
+  opacity: 1; box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- 心情打卡 */
+/* 四个心情选项：轻点即记录，选中态用主色描边区分，避免误以为要再点提交 */
+.mood-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mood-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  padding: 14px 8px; border: 1px solid var(--line); border-radius: 12px;
+  background: #FCFBF7; color: var(--ink-soft); font-size: 13px; font-weight: 500;
+  font-family: inherit; cursor: pointer;
+  transition: border-color .16s, background .16s, transform .16s;
+}
+.mood-btn .mood-emoji { font-size: 26px; line-height: 1; }
+.mood-btn:hover { border-color: #D9B36C; background: #FBF5E7; transform: translateY(-1px); }
+.mood-btn.is-active { border-color: var(--navy); background: var(--navy-tint); color: var(--navy); font-weight: 600; }
+.mood-btn.is-busy { pointer-events: none; opacity: .6; }
+
+/* 窄屏下带副标题的卡片头：标题独占一行，副标题换到下一行，
+   否则「写下今天的状态」这类标题会被副标题挤成两行。 */
+@media (max-width: 600px) {
+  .card-head:has(.sub) { flex-wrap: wrap; row-gap: 2px; }
+  .card-head:has(.sub) h3 { flex: 1 0 100%; }
+}
+
+/* ---------------------------------------------------------------- 安抚弹窗 */
+/* 高风险提示不做警示色：用暖色纸张感呈现，语气与排版都以「陪伴」为先 */
+.comfort-note {
+  background: #FCF7EC; border: 1px solid #EFE2C6; border-radius: 14px;
+  padding: 22px 22px 18px; color: #4A4030;
+}
+.comfort-note .comfort-emoji { font-size: 26px; line-height: 1; margin-bottom: 10px; }
+.comfort-note p { font-size: 14px; line-height: 1.9; margin: 0 0 10px; color: #4A4030; }
+.comfort-note p:last-child { margin-bottom: 0; }
+.comfort-note p.tiny { font-size: 12px; color: #8C7A5E; line-height: 1.7; }
+
+/* 情感树洞两栏等高：右侧画像卡片与左侧输入卡底边对齐，
+   多出来的高度交给折线图区域吸收并垂直居中，避免底部留一块空白。 */
+.profile-card { display: flex; flex-direction: column; }
+.profile-card .profile-chart { flex: 1; display: flex; align-items: center; }
+
+/* 风险概览「预警按班主任」的行：整行可点，点开是联系方式 */
+.alert-teacher-row {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 12px 0; margin: 0;
+  background: none; border: 0;
+  font-family: inherit; color: inherit; font-size: inherit; text-align: left;
+  cursor: pointer; border-radius: 6px; transition: background .16s;
+}
+.alert-teacher-row:hover { background: #FBFAF6; }
+.alert-teacher-row:hover svg { color: var(--gold); }
+
+/* ------------------------------------------------------------ 成绩质量卡片 */
+/* 三个比率块：数字大一点、配一条细进度条，负责人扫一眼就能看出结构 */
+.rate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.rate-cell { display: grid; gap: 6px; }
+.rate-label { font-size: 12px; color: var(--muted); }
+.rate-value { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; font-family: 'Songti SC', serif; }
+.rate-value small { font-size: 12px; font-weight: 400; margin-left: 2px; }
+.rate-track { display: block; height: 6px; border-radius: 6px; background: var(--paper-deep); overflow: hidden; }
+.rate-fill { display: block; height: 100%; border-radius: 6px; }
+
+/* 考试序次列表 */
+.exam-list { display: grid; gap: 0; }
+.exam-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; font-size: 13px;
+  border-top: 1px solid var(--line-soft);
+}
+.exam-row:first-child { border-top: 0; }
+.exam-index { font-weight: 600; color: var(--navy-deep); min-width: 48px; }
+.exam-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  /* 三个比率在手机上仍并排，数值短、纵向堆叠反而占地方 */
+  .rate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .rate-value { font-size: 20px; }
+  .score-hint span:last-child { display: none; }
+  .exam-row { flex-wrap: wrap; row-gap: 4px; }
+  .exam-row .exam-rates { flex-basis: 100%; }
+}
+
+/* 预警处置进度：卡片被左侧成绩卡拉高时，环形图在剩余空间里垂直居中 */
+.alert-progress-card { display: flex; flex-direction: column; }
+.alert-progress-card .donut-wrap { flex: 1; display: flex; align-items: center; }
+
+/* 每次考试的三个比率，用文字比三个徽标更省空间 */
+.exam-rates { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exam-rates .sep { color: var(--line); margin: 0 4px; }
+
+/* 后台概览有 5 张指标卡：默认一行 5 个，窄屏退回两列，避免最后一张单独掉到第二行 */
+.tiles--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  .tiles--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .tiles--5 { grid-template-columns: 1fr; }
+}
