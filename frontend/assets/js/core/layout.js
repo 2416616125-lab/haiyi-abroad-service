@@ -15,19 +15,19 @@ export const PUBLIC_NAV = [
   { href: '/about', label: '关于我们', no: '04' },
 ];
 
-export function brandBlock({ sub = 'XIAOJUN SERVICE' } = {}) {
+export function brandBlock({ sub = 'HAIYI ABROAD SERVICE' } = {}) {
   return `<a class="brand" href="#/">
-    <span class="brand-mark">俊</span>
-    <span class="brand-text"><strong>小俊服务</strong><span>${esc(sub)}</span></span>
+    <span class="brand-mark">海</span>
+    <span class="brand-text"><strong>海驿跨境留学智服系统</strong><span>${esc(sub)}</span></span>
   </a>`;
 }
 
 /* ------------------------------------------------------------------ 公开站点 */
 
 function siteBrand() {
-  return `<a class="brand" href="#/" data-brand aria-label="小俊服务 · 首页">
-    <span class="brand-mark">俊</span>
-    <span class="brand-text"><strong>小俊服务</strong><span>XIAOJUN SERVICE</span></span>
+  return `<a class="brand" href="#/" data-brand aria-label="海驿跨境留学智服系统 · 首页">
+    <span class="brand-mark">海</span>
+    <span class="brand-text"><strong>海驿跨境留学智服系统</strong><span>HAIYI ABROAD SERVICE</span></span>
   </a>`;
 }
 
@@ -39,8 +39,8 @@ function siteFooter() {
         <div>
           ${siteBrand()}
           <p class="about">
-            广东省教育服务有限公司创办于 1981 年，省属国有教育服务品牌。
-            整合全球优质教育资源，提供国际教育、智慧教育、素质教育与实体教育服务。
+            海驿跨境留学智服系统聚焦跨境留学与国际教育服务。
+            整合全球优质教育资源，提供新加坡升学、德国双元制、学历提升与留学全流程智能服务。
           </p>
         </div>
         <div>
@@ -72,7 +72,7 @@ function siteFooter() {
         </div>
       </div>
       <div class="bottom">
-        <span>© ${new Date().getFullYear()} 广东省教育服务有限公司 · 小俊服务</span>
+        <span>© ${new Date().getFullYear()} 海驿跨境留学智服系统</span>
         <span>本页面为演示环境，数据仅用于功能展示</span>
       </div>
     </div>
@@ -269,7 +269,7 @@ export function appShell({ user, active, title, subtitle = '', content = '', cru
   return `
   <div class="shell">
     <aside class="sidebar" data-sidebar>
-      <div style="padding:0 8px 4px">${brandBlock({ sub: inAdmin ? 'MANAGEMENT CONSOLE' : 'STAFF WORKSPACE' })}</div>
+      <div style="padding:0 8px 4px">${brandBlock()}</div>
       <nav class="sidebar-nav" data-sidebar-nav>${sidebarNav(groups, active)}</nav>
       <div class="sidebar-foot">
         <div class="user-card">
@@ -293,7 +293,7 @@ export function appShell({ user, active, title, subtitle = '', content = '', cru
         <button class="btn-icon menu-btn" type="button" data-menu aria-label="菜单">${icon('menu', 20)}</button>
         <div>
           <h1>${esc(title)}</h1>
-          <div class="crumbline">${crumbs.length ? crumbs.map((c) => esc(c)).join(' / ') : esc(subtitle || '小俊服务')}</div>
+          <div class="crumbline">${crumbs.length ? crumbs.map((c) => esc(c)).join(' / ') : esc(subtitle || '海驿跨境留学智服系统')}</div>
         </div>
         <div class="topbar-actions">
           <span class="badge badge-plain">${esc(user.user_type === 'STUDENT' ? '学员账号' : roleText)}</span>

@@ -65,11 +65,11 @@ body.is-dark { background: #05070B; }
 }
 .site-header .brand-text { display: grid; line-height: 1.15; }
 .site-header .brand-text strong {
-  font-family: var(--font-display); font-size: 18px; font-weight: 600;
-  letter-spacing: .12em; color: #fff;
+  font-family: var(--font-display); font-size: 16px; font-weight: 600;
+  letter-spacing: .06em; color: #fff;
 }
 .site-header .brand-text span {
-  font-size: 9.5px; letter-spacing: .26em; color: rgba(255, 255, 255, .42); text-transform: uppercase;
+  font-size: 9.5px; letter-spacing: .18em; color: rgba(255, 255, 255, .42); text-transform: uppercase;
 }
 
 .site-nav { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 34px); margin-left: clamp(4px, 2vw, 40px); }
@@ -876,7 +876,7 @@ body.is-dark { background: #05070B; }
 @media (max-width: 900px) {
   .site-header { height: 68px; gap: 12px; }
   .site-header .brand-text span { display: none; }
-  .site-header .brand-text strong { font-size: 16px; }
+  .site-header .brand-text strong { font-size: 14px; letter-spacing: .03em; }
   .site-nav {
     display: none; position: absolute; top: 68px; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0; margin: 0;
@@ -944,10 +944,10 @@ body.is-dark { background: #05070B; }
 }
 .site-footer .brand-text { display: grid; line-height: 1.2; }
 .site-footer .brand-text strong {
-  font-family: var(--font-display); font-size: 16px; font-weight: 600;
-  letter-spacing: .12em; color: #fff;
+  font-family: var(--font-display); font-size: 15px; font-weight: 600;
+  letter-spacing: .06em; color: #fff;
 }
-.site-footer .brand-text span { font-size: 9px; letter-spacing: .24em; color: rgba(255, 255, 255, .32); }
+.site-footer .brand-text span { font-size: 9px; letter-spacing: .18em; color: rgba(255, 255, 255, .32); }
 
 /* 深色站点里的弹层：报名表单与影片占位 */
 body.is-dark .modal-mask { background: rgba(3, 5, 8, .84); }
@@ -989,10 +989,10 @@ body.is-dark .modal .muted { color: rgba(255, 255, 255, .5); }
 }
 .auth-visual .brand-text { display: grid; line-height: 1.2; }
 .auth-visual .brand-text strong {
-  font-family: var(--font-display); font-size: 17px; font-weight: 600;
-  letter-spacing: .12em; color: #fff;
+  font-family: var(--font-display); font-size: 16px; font-weight: 600;
+  letter-spacing: .06em; color: #fff;
 }
-.auth-visual .brand-text span { font-size: 9px; letter-spacing: .24em; color: rgba(255, 255, 255, .42); }
+.auth-visual .brand-text span { font-size: 9px; letter-spacing: .18em; color: rgba(255, 255, 255, .42); }
 
 /* 手机上首屏横幅本身占满一屏，漂浮助手会压住底栏数据，窄屏内先收起。 */
 @media (max-width: 900px) {
@@ -1455,10 +1455,10 @@ body.is-dark .modal .muted { color: rgba(255, 255, 255, .5); }
 }
 .info-brand .names { display: grid; gap: 4px; }
 .info-brand .names strong {
-  font-family: var(--font-display); font-size: 17px; font-weight: 600;
-  letter-spacing: .12em; color: #fff;
+  font-family: var(--font-display); font-size: 16px; font-weight: 600;
+  letter-spacing: .06em; color: #fff;
 }
-.info-brand .names span { font-size: 8.5px; letter-spacing: .22em; color: rgba(255, 255, 255, .32); }
+.info-brand .names span { font-size: 8.5px; letter-spacing: .18em; color: rgba(255, 255, 255, .32); }
 .info-brand p { font-size: 11.5px; line-height: 1.75; color: rgba(255, 255, 255, .4); }
 
 .info-links { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 8px; }

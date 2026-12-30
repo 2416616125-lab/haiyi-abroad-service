@@ -104,14 +104,14 @@ export async function render() {
     return;
   }
 
-  const title = typeof route.title === 'function' ? route.title(session.user, ctx) : route.title || '小俊服务';
+  const title = typeof route.title === 'function' ? route.title(session.user, ctx) : route.title || '海驿跨境留学智服系统';
 
   // 官网与登录页是深色底：给 body 打标，避免橡皮筋滚动时露出浅色底。
   document.body.classList.toggle('is-dark', route.layout === 'public' || route.path === '/login');
   document.body.classList.toggle('is-home', path === '/' && route.layout === 'public');
 
   if (route.layout === 'bare') {
-    document.title = `${title} · 小俊服务`;
+    document.title = title === '海驿跨境留学智服系统' ? title : `${title} · 海驿跨境留学智服系统`;
     try {
       appEl.innerHTML = await route.render(ctx);
     } catch (error) {
@@ -142,7 +142,7 @@ export async function render() {
     } catch (error) {
       slot.innerHTML = layoutFailure('数据加载失败', error.message);
     }
-    document.title = `${title} · 小俊服务工作台`;
+    document.title = `${title} · 海驿跨境留学智服系统工作台`;
     window.scrollTo({ top: 0 });
     return;
   }
@@ -160,7 +160,7 @@ export async function render() {
   } catch (error) {
     slot.innerHTML = layoutFailure('数据加载失败', error.message);
   }
-  document.title = `${title} · 小俊服务`;
+  document.title = title === '海驿跨境留学智服系统' ? title : `${title} · 海驿跨境留学智服系统`;
   window.scrollTo({ top: 0 });
 }
 

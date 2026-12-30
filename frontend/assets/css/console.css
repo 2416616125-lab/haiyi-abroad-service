@@ -46,8 +46,8 @@ body { background: #F7F5F0; }
   color: #F1DDB5;
   border-radius: 4px;
 }
-.sidebar .brand-text strong { color: #F5F2EB; font-size: 17px; letter-spacing: .1em; }
-.sidebar .brand-text span { color: rgba(255, 255, 255, .32); letter-spacing: .2em; }
+.sidebar .brand-text strong { color: #F5F2EB; font-size: 13.5px; letter-spacing: .02em; line-height: 1.25; }
+.sidebar .brand-text span { color: rgba(255, 255, 255, .32); letter-spacing: .14em; }
 
 .sidebar-nav .group-label {
   color: rgba(255, 255, 255, .3); letter-spacing: .2em; font-size: 10px;

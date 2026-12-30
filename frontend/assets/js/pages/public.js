@@ -87,8 +87,8 @@ function homePanel() {
     </div>
 
     <div class="cine-inner">
-      <span class="cine-badge" data-reveal="left" style="--d:60ms">1981 — 2026 · XIAOJUN SERVICE</span>
-      <h1 class="cine-title" data-reveal="left" style="--d:160ms">小俊服务，<br><em>用心服务</em></h1>
+      <span class="cine-badge" data-reveal="left" style="--d:60ms">HAIYI ABROAD SERVICE</span>
+      <h1 class="cine-title" data-reveal="left" style="--d:160ms">海驿跨境留学<br><em>智服系统</em></h1>
       <p class="cine-sub" data-reveal="left" style="--d:300ms">
         <span class="line">新加坡国际本硕、德国双元制、国内学历提升三条主线。</span>
         <span class="line"><span class="nowrap">从第一次评估到落地入学，</span>同一位顾问跟到底。</span>
@@ -363,7 +363,7 @@ const YEARS = [
   ['1981', '公司成立，从教育装备与教学服务起步'],
   ['2005', '拓展国际教育，承接研学与留学咨询'],
   ['2016', '引入德国双元制，共建中德培养通道'],
-  ['2024', '划转至广东教育国际交流服务中心'],
+  ['2024', '推出海驿跨境留学智服系统，升级数字化留学服务'],
 ];
 
 function aboutPanel() {
@@ -373,7 +373,7 @@ function aboutPanel() {
       <div class="panel-head">
         <span class="page-kicker" data-reveal="left" style="--d:60ms">04 — ABOUT US</span>
         <h2 data-reveal="left" style="--d:140ms">四十五年，只做教育这一件事</h2>
-        <p data-reveal="left" style="--d:260ms">广东省教育服务有限公司创办于 1981 年，省属国有教育服务品牌；2024 年 3 月划转至小俊国际。</p>
+        <p data-reveal="left" style="--d:260ms">海驿跨境留学智服系统深耕跨境留学与国际教育领域，提供院校评估、升学规划与全周期智能服务支持。</p>
       </div>
 
       <div class="panel-grid">
@@ -446,10 +446,10 @@ function siteInfo() {
       <div class="info-top">
         <div class="info-brand" data-reveal="up" style="--d:40ms">
           <div class="row" style="gap:11px">
-            <span class="brand-mark">俊</span>
+            <span class="brand-mark">海</span>
             <div class="names">
-              <strong>小俊服务</strong>
-              <span>XIAOJUN SERVICE</span>
+              <strong>海驿跨境留学智服系统</strong>
+              <span>HAIYI ABROAD SERVICE</span>
             </div>
           </div>
           <p>用心服务，让每一次出发都有清楚的路径。</p>
@@ -464,7 +464,7 @@ function siteInfo() {
       </div>
 
       <div class="info-legal" data-reveal="up" style="--d:260ms">
-        <div>广东省教育服务有限公司 · 广州市越秀区东风东路 723 号高教大厦二楼</div>
+        <div>海驿跨境留学智服系统 · 广州市越秀区东风东路 723 号高教大厦二楼</div>
         <div>电话 020-37628058 · 邮箱 postmaster@ges1981.com · 公众号 gdjfgs333</div>
         <div>互联网违法不良信息举报：postmaster@ges1981.com / 020-37628058（工作日 9:00–18:00）</div>
         <div>未成年人成长关爱热线：020-37628058 · 心理支持请转学生事务部</div>
@@ -472,7 +472,7 @@ function siteInfo() {
       </div>
 
       <div class="info-bottom" data-reveal="up" style="--d:360ms">
-        <span>© 2026 广东省教育服务有限公司 · 小俊服务</span>
+        <span>© 2026 海驿跨境留学智服系统</span>
         <span>本页面为演示环境，数据仅用于功能展示</span>
       </div>
     </div>
@@ -527,7 +527,7 @@ async function renderSite(ctx) {
 function openFilmModal() {
   openModal({
     title: '企业影片',
-    subtitle: '小俊服务 · 四十五年',
+    subtitle: '海驿跨境留学智服系统',
     body: `<div class="film-frame">
       <span class="play">${icon('play', 26)}</span>
       <span class="t">影片位置已预留</span>
@@ -1098,16 +1098,16 @@ function renderLogin(ctx) {
     <div class="auth-visual">
       <img src="assets/img/hero-singapore.jpg" alt="" loading="eager" decoding="async">
       <div class="row" style="gap:12px">
-        <span class="brand-mark">俊</span>
-        <span class="brand-text"><strong>小俊服务</strong><span style="display:block">XIAOJUN SERVICE</span></span>
+        <span class="brand-mark">海</span>
+        <span class="brand-text"><strong>海驿跨境留学智服系统</strong><span style="display:block">HAIYI ABROAD SERVICE</span></span>
       </div>
       <div class="auth-quote">
         <h2>把学员的每一步，<br>都记录在<em>同一个地方</em>。</h2>
         <p>成绩、请假、反馈与心理关怀在学员端一目了然；线索、日报、审批与预警在员工端闭环处理。</p>
       </div>
       <div class="auth-meta">
-        <span>1981 年创办</span>
-        <span>省属国有教育服务品牌</span>
+        <span>跨境留学规划</span>
+        <span>全流程智能服务</span>
         <span>广州市越秀区</span>
       </div>
     </div>
@@ -1115,7 +1115,7 @@ function renderLogin(ctx) {
     <div class="auth-panel">
       <div class="auth-card">
         <a class="back" href="#/">${icon('arrowLeft', 14)} 返回首页</a>
-        <h1 data-auth-title>登录服务平台</h1>
+        <h1 data-auth-title>登录海驿跨境留学智服系统</h1>
         <p class="lead" data-auth-lead>学员与员工使用同一入口，登录后按身份进入对应工作台。</p>
 
         <div data-auth-pane="login">
@@ -1205,7 +1205,7 @@ function mountLogin(root, ctx) {
   const setMode = (mode) => {
     panes.login.hidden = mode !== 'login';
     panes.register.hidden = mode !== 'register';
-    title.textContent = mode === 'login' ? '登录服务平台' : '注册学员账号';
+    title.textContent = mode === 'login' ? '登录海驿跨境留学智服系统' : '注册学员账号';
     lead.textContent = mode === 'login'
       ? '学员与员工使用同一入口，登录后按身份进入对应工作台。'
       : '填写基本信息即可开通学员账号，注册完成后直接进入学习中心。';
@@ -1339,7 +1339,7 @@ const deckRoute = (path, title, navActive) => ({
 });
 
 export const publicRoutes = [
-  deckRoute('/', '国际教育综合服务平台', '/'),
+  deckRoute('/', '海驿跨境留学智服系统', '/'),
   deckRoute('/projects', '课程项目', '/projects'),
   deckRoute('/events', '活动讲座', '/events'),
   deckRoute('/about', '关于我们', '/about'),

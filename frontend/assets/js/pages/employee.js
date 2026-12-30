@@ -1674,7 +1674,7 @@ function renderCommand(ctx) {
       <div class="row" style="gap:10px;padding:14px 18px;border-bottom:1px solid var(--line-soft)">
         <span class="avatar" style="background:var(--navy);color:#fff">${icon('spark', 16)}</span>
         <div class="grow">
-          <b style="font-size:14px">小俊业务助手</b>
+          <b style="font-size:14px">海驿跨境留学智服系统 · 业务助手</b>
           <div class="tiny muted">查询、审批、状态更新都在你的权限与数据范围内执行</div>
         </div>
         <button class="btn btn-ghost btn-sm" type="button" data-reset>${icon('refresh', 14)} 新对话</button>

@@ -38,9 +38,9 @@ class LocalizedJSONResponse(JSONResponse):
 # 显式声明服务器地址：FastAPI 默认可能省略 OpenAPI 的 servers 字段，
 # 而 Dify 导入 API 工具时需要知道实际请求发往哪个后端地址。
 app = FastAPI(
-    title="小俊服务智能教育服务助手",
+    title="海驿跨境留学智服系统",
     version="0.1.0",
-    servers=[{"url": OPENAPI_SERVER_URL, "description": "小俊服务后端 API"}],
+    servers=[{"url": OPENAPI_SERVER_URL, "description": "海驿跨境留学智服系统后端 API"}],
     default_response_class=LocalizedJSONResponse,
 )
 # 按业务领域拆分路由，便于以后新增功能时只扩展对应模块。

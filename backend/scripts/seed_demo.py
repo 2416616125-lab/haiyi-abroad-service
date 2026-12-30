@@ -421,7 +421,7 @@ def _hide_test_data(db, dry_run: bool) -> None:
 
 def main() -> None:
     """按顺序创建部门、账号、目录数据与演示业务数据。"""
-    parser = argparse.ArgumentParser(description="生成小俊服务演示数据")
+    parser = argparse.ArgumentParser(description="生成海驿跨境留学智服系统演示数据")
     parser.add_argument("--hide-test-data", action="store_true", help="把【测试数据】项目与【测试活动】改为未发布")
     parser.add_argument("--dry-run", action="store_true", help="只打印将要变更的内容，不提交数据库")
     args = parser.parse_args()
